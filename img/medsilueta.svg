@@ -1,0 +1,8 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 80" width="96" height="80">
+	<defs>
+		<image  width="80" height="80" id="img1" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQAgMAAADzfxo+AAAAAXNSR0IB2cksfwAAAAxQTFRFAAAAimYuVVVVQEBA6cjzgAAAAAR0Uk5TAP8DBCFLxa0AAAE4SURBVHic5ZS7TsQwEEXHEhGUFKSn34aGKgXpKdYS9h/SxUimoA9FPoGvMAUlkpHCHT+iOJtdsULQrDVFcjyvO04sKK+zL7awBGxrSVq6emdbhZWPsLq3zI+C9aaf4NaQMlS7AJs+FnowpF0PUjcWYRNMno0Vd9GTLj/YkA2xYqQ5jIoynIWXhXZgbqmofjqQZ/IDz7ql+XL9PljJgtFoABeORB0JoRYM8SvQW7FM+XcQn4ROL7FnQMjcDDIowb5OELsde/i3G/JDO+X0zwqO7GVUUBQKuUG6kMO9KqSOkCej0ojwAR+ASK7z4PhvOEbmxecBmTixEBZkEuUOiLLM2+sk80VSULAPctOT9vGp1N4FSXPteIgDLmTiDmgpiufb4//O/VTh+aPQS4ZjWIP+d9CJnTsAp/wNkRMo0PdLId0AAAAASUVORK5CYII="/>
+	</defs>
+	<style>
+	</style>
+	<use id="Layer 7" href="#img1" x="9" y="0"/>
+</svg>

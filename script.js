@@ -1225,3 +1225,149 @@ document.addEventListener("DOMContentLoaded", () => {
 
   checkPisos.addEventListener("change", actualizarImagenPisos);
 });
+
+// imagen dinámica Decoración Tradicional con botones
+
+document.addEventListener('DOMContentLoaded', () => {
+  const botones = document.querySelectorAll('.trad-opcion');
+  const imgEl = document.getElementById('tradImagen');
+  const tituloEl = document.getElementById('tradTitulo');
+  const descEl = document.getElementById('tradDescripcion');
+  const btnPedir = document.getElementById('btnPedirTrad');
+
+  if (!botones.length || !imgEl || !tituloEl || !descEl || !btnPedir) return;
+
+  const DEFAULT_IMG = 'img/default.webp';
+
+  const datosTradicionales = {
+    mini: {
+      nombre: 'Queque Mini',
+      porciones: '2 porciones',
+      imagen: 'img/catalogo/qmin.webp',
+      descripcion: 'Ideal para reuniones pequeñas o un detalle tradicional. Miga suave, relleno de leche condensada, lustre de mantequilla, color y confitillo.'
+    },
+    pequeno: {
+      nombre: 'Queque Pequeño',
+      porciones: '10 a 12 porciones',
+      imagen: 'img/catalogo/qpeq.webp',
+      descripcion: 'El tamaño clásico para celebraciones en casa. Combina nuestro queque tradicional con relleno de leche condensada, lustre de mantequilla y confitillo.'
+    },
+    mediano: {
+      nombre: 'Queque Mediano',
+      porciones: '12 a 14 porciones',
+      imagen: 'img/catalogo/qmed.webp',
+      descripcion: 'Pensado para compartir en familia con mayor rendimiento. Conserva el relleno de leche condensada, lustre artesanal, color y toque de confitillo.'
+    }
+  };
+
+  let elegido = {
+    nombre: 'Queque Tradicional',
+    porciones: 'Por definir'
+  };
+
+  botones.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.tamano;
+      const info = datosTradicionales[key];
+      if (!info) return;
+
+      botones.forEach((b) => b.classList.remove('activo'));
+      btn.classList.add('activo');
+
+      tituloEl.textContent = info.nombre;
+      descEl.textContent = info.descripcion;
+      btnPedir.textContent = `Pedir ${info.nombre}`;
+      elegido = { nombre: info.nombre, porciones: info.porciones };
+
+      imgEl.classList.add('cambiando');
+      setTimeout(() => {
+        imgEl.src = info.imagen || DEFAULT_IMG;
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = DEFAULT_IMG;
+        };
+        imgEl.classList.remove('cambiando');
+      }, 110);
+    });
+  });
+
+  btnPedir.addEventListener('click', () => {
+    if (typeof seleccionarProducto === 'function') {
+      seleccionarProducto(elegido.nombre, elegido.porciones, '');
+    } else {
+      window.location.href = 'pedidos.html';
+    }
+  });
+});
+/* =========================================================
+   SELECTOR DE QUEQUES GRANDES (GRANDE A 32)
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  const botonesGrande = document.querySelectorAll('.grande-opcion');
+  const grandeImagen = document.getElementById('grandeImagen');
+  const grandeDescripcion = document.getElementById('grandeDescripcion');
+  const btnPedirGrande = document.getElementById('btnPedirGrande');
+
+  if (!botonesGrande.length || !grandeImagen) return;
+
+  const datosGrandes = {
+    grande: {
+      imagen: 'img/catalogo/qgrd.webp',
+      alt: 'Queque Grande redondo con decoración tradicional',
+      descripcion: '<strong>Queque Grande (Redondo):</strong> ideal para 20 a 24 porciones. Horneado con ingredientes reales, relleno de leche condensada cocida y lustre de mantequilla artesanal.',
+      textoBoton: 'Pedir Queque Grande'
+    },
+    20: {
+      imagen: 'img/catalogo/q20.webp',
+      alt: 'Queque tamaño 20 cuadrado con decoración tradicional',
+      descripcion: '<strong>Tamaño 20 (Cuadrado):</strong> opción clásica en formato cuadrado para reuniones familiares. Disponible con decoración tradicional o personalizada (mínimo 48 horas de anticipación).',
+      textoBoton: 'Pedir Tamaño 20'
+    },
+    24: {
+      imagen: 'img/catalogo/q24.webp',
+      alt: 'Queque tamaño 24 cuadrado con decoración tradicional',
+      descripcion: '<strong>Tamaño 24 (Cuadrado):</strong> excelente rendimiento para celebraciones medianas y cumpleaños. Relleno tradicional de leche condensada y lustre de mantequilla.',
+      textoBoton: 'Pedir Tamaño 24'
+    },
+    28: {
+      imagen: 'img/catalogo/q28.webp',
+      alt: 'Queque tamaño 28 cuadrado con decoración tradicional',
+      descripcion: '<strong>Tamaño 28 (Cuadrado):</strong> pensado para fiestas y eventos con bastantes invitados. Se prepara bajo pedido con al menos 48 horas de anticipación.',
+      textoBoton: 'Pedir Tamaño 28'
+    },
+    32: {
+      imagen: 'img/catalogo/q32.webp',
+      alt: 'Queque tamaño 32 cuadrado con decoración tradicional',
+      descripcion: '<strong>Tamaño 32 (Cuadrado):</strong> nuestro formato cuadrado de mayor capacidad para grandes celebraciones y actividades especiales.',
+      textoBoton: 'Pedir Tamaño 32'
+    }
+  };
+
+  botonesGrande.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const tamano = boton.dataset.tamano;
+      const info = datosGrandes[tamano];
+      if (!info) return;
+
+      // Actualizar estado activo
+      botonesGrande.forEach((b) => b.classList.remove('activo'));
+      boton.classList.add('activo');
+
+      // Transición suave de imagen (usa la clase .cambiando de styles.css)
+      grandeImagen.classList.add('cambiando');
+      setTimeout(() => {
+        grandeImagen.src = info.imagen;
+        grandeImagen.alt = info.alt;
+        grandeImagen.classList.remove('cambiando');
+      }, 150);
+
+      // Actualizar descripción y texto del botón
+      if (grandeDescripcion) {
+        grandeDescripcion.innerHTML = info.descripcion;
+      }
+      if (btnPedirGrande) {
+        btnPedirGrande.textContent = info.textoBoton;
+      }
+    });
+  });
+});

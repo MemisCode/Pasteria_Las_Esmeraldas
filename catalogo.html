@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo Artesanal | Pastelería Las Esmeraldas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -74,104 +74,159 @@
       </div>
     </section>
 
+<!-- =========================================================
+SECCIÓN: TRADICIONALES SELECTOR DE QUEQUES
+     ========================================================= -->
+
+<section id="sec-tradicionales" class="franja-trad">
+  <div class="franja-trad-grid">
+    <!-- MITAD IZQUIERDA (50%): Imagen + Botones -->
+    <div class="franja-trad-izq">
+      <div class="franja-trad-foto">
+        <img
+          id="tradImagen"
+          src="img/catalogo/tradicional.webp"
+          alt="Queque con decoración tradicional, lustre de mantequilla y confitillo"
+        >
+      </div>
+
+      <div class="franja-trad-botones" role="group" aria-label="Seleccionar tamaño tradicional">
+        <button type="button" class="trad-opcion" data-tamano="mini">
+          <span class="trad-cuadro" aria-hidden="true">
+            <img src="img/minisilueta.svg" alt="">
+          </span>
+          <span class="trad-etiqueta">Mini</span>
+        </button>
+
+        <button type="button" class="trad-opcion" data-tamano="pequeno">
+          <span class="trad-cuadro" aria-hidden="true">
+            <img src="img/peqsilueta.svg" alt="">
+          </span>
+          <span class="trad-etiqueta">Pequeño</span>
+        </button>
+
+        <button type="button" class="trad-opcion" data-tamano="mediano">
+          <span class="trad-cuadro" aria-hidden="true">
+            <img src="img/medsilueta.svg" alt="">
+          </span>
+          <span class="trad-etiqueta">Mediano</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MITAD DERECHA (50%): Texto + Botón -->
+    <div class="franja-trad-texto">
+      <span class="eyebrow-seccion">Receta de la Casa · Desde 1980</span>
+      <h2 id="tradTitulo" class="titulo-seccion">Decoración Tradicional</h2>
+      <p id="tradDescripcion" class="tradicional-texto">
+        El sabor que ha acompañado a las familias desde 1980. Nuestro queque clásico combina una miga suave con el tradicional relleno de leche condensada, cubierto en lustre de mantequilla artesanal, detalles en color y el infaltable confitillo. Selecciona un tamaño para ver sus porciones y fotografía.
+      </p>
+      <div class="tradicional-acciones">
+        <button type="button" id="btnPedirTrad" class="btn btn-primario">
+          Pedir Queque Tradicional
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+SECCIÓN: QUEQUES GRANDES (GRANDE A 32)
+     ========================================================= -->
+
+<section id="sec-grandes" class="franja-grande">
+  <div class="franja-grande-grid">
+    <!-- MITAD IZQUIERDA (50%): Encabezado + Botones en fila + Información -->
+    <div class="franja-grande-texto">
+      <span class="eyebrow-seccion calc-eyebrow-mini">TAMAÑOS GRANDES Y VARIOS PISOS</span>
+      <h2 id="grandeTitulo" class="titulo-seccion calc-subtitulo-franja">¿Celebración grande? Dinos cuántas porciones necesitas</h2>
+
+      <div class="franja-grande-botones" role="group" aria-label="Seleccionar tamaño grande">
+        <button type="button" class="grande-opcion" data-tamano="grande">
+          <span class="grande-cuadro" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="22" y="24" width="36" height="22" rx="4" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M22 30C26 33 30 28 34 31C38 34 42 28 46 31C50 34 54 29 58 31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="16" y1="48" x2="64" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="grande-etiqueta">Grande</span>
+        </button>
+
+        <button type="button" class="grande-opcion" data-tamano="20">
+          <span class="grande-cuadro" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="22" width="44" height="24" rx="4" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M18 28C23 31 27 26 32 29C37 32 41 26 46 29C51 32 56 27 62 29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="13" y1="48" x2="67" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="grande-etiqueta">20</span>
+        </button>
+
+        <button type="button" class="grande-opcion" data-tamano="24">
+          <span class="grande-cuadro" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="20" width="52" height="26" rx="4" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M14 27C20 30 25 24 31 28C37 31 42 25 48 28C54 31 60 26 66 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="10" y1="48" x2="70" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="grande-etiqueta">24</span>
+        </button>
+
+        <button type="button" class="grande-opcion" data-tamano="28">
+          <span class="grande-cuadro" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="18" width="60" height="28" rx="4" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M10 25C17 29 23 22 30 26C37 30 43 23 50 26C57 30 63 24 70 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="7" y1="48" x2="73" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="grande-etiqueta">28</span>
+        </button>
+
+        <button type="button" class="grande-opcion" data-tamano="32">
+          <span class="grande-cuadro" aria-hidden="true">
+            <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="16" width="64" height="30" rx="4" stroke="currentColor" stroke-width="2.4"/>
+              <path d="M8 24C16 28 22 21 30 25C38 29 44 22 52 25C60 29 66 23 72 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <line x1="5" y1="48" x2="75" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="grande-etiqueta">32</span>
+        </button>
+      </div>
+
+      <p id="grandeDescripcion" class="calc-bajada-franja">
+        Calculamos el tamaño ideal en 1, 2 o hasta 3 pisos con <strong>precio base en decoración tradicional</strong> (mínimo 48 horas de anticipación). Selecciona un tamaño para ver sus porciones y detalles.
+      </p>
+
+      <div class="tradicional-acciones">
+        <button type="button" id="btnPedirGrande" class="btn btn-primario">
+          Pedir Queque Grande
+        </button>
+      </div>
+    </div>
+
+    <!-- MITAD DERECHA (50%): Fotografía principal -->
+    <div class="franja-grande-der">
+      <div class="franja-grande-foto">
+        <img
+          id="grandeImagen"
+          src="img/catalogo/gdefault.webp"
+          alt="Queque grande artesanal con decoración tradicional"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
     <!-- =========================================================
-    SECCIÓN 2: VITRINA DE PRODUCTOS
+    SECCIÓN 3: VITRINA DE PRODUCTOS
          ========================================================= -->
     <section class="contenedor catalogo-vitrina" aria-label="Lista de productos del catálogo">
       <div class="catalogo-grid" id="catalogoGrid">
-
-        <!-- 1. Queque Mini -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Mini</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Mini"
-            data-producto="Queque Mini"
-            data-porciones-num="6"
-            data-precio-num="₡4.000"
-            data-titulo="Queque Mini"
-            data-etiqueta="Decoración Tradicional"
-            data-porciones="2 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡4.000"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qmin.webp"
-            data-descripcion="Formato mini elaborado con ingredientes reales, sin mejorantes ni preservantes, ideal para detalles o reuniones pequeñas."
-          >
-            <img src="img/catalogo/qmin.webp" alt="Queque Mini con decoración tradicional">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">6 a 8 porciones</span>
-          </div>
-        </article>
-
-        <!-- 2. Queque Pequeño -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Pequeño</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Pequeño"
-            data-producto="Queque Pequeño"
-            data-porciones-num="10"
-            data-precio-num="₡10.500"
-            data-titulo="Queque Pequeño"
-            data-etiqueta="Decoración Tradicional · Más vendido"
-            data-porciones="10 a 12 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡10.500"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qpeq.webp"
-            data-descripcion="Receta clásica sin mejorantes ni preservantes, lista en decoración tradicional con colores predeterminados."
-          >
-            <img src="img/catalogo/qpeq.webp" alt="Queque Pequeño con decoración tradicional">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">10 a 12 porciones</span>
-          </div>
-        </article>
-
-        <!-- 3. Queque Mediano -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Mediano</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Mediano"
-            data-producto="Queque Mediano"
-            data-porciones-num="12"
-            data-precio-num="₡13.000"
-            data-titulo="Queque Mediano"
-            data-etiqueta="Decoración Tradicional · Más vendido"
-            data-porciones="12 a 14 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡13.000"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qmed.webp"
-            data-descripcion="Receta clásica sin mejorantes ni preservantes, lista en decoración tradicional con colores predeterminados."
-          >
-            <img src="img/catalogo/qmed.webp" alt="Queque Mediano con decoración tradicional">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">12 a 14 porciones</span>
-          </div>
-        </article>
 
         <!-- 4. Queque Grande -->
         <article class="catalogo-card" data-categoria="queques">
@@ -201,6 +256,27 @@
 
           <div class="catalogo-card-footer">
             <span class="catalogo-porciones">20 a 24 porciones</span>
+          </div>
+        </article>
+
+        <!-- Tarjeta doble: Celebración Grande -->
+        
+        <article class="catalogo-card catalogo-card-celebracion" data-categoria="queques">
+          <span class="eyebrow-seccion">Eventos y Fiestas · Más de 24 Porciones</span>
+          <h2>¿Celebración grande?</h2>
+          <p>
+            Dinos cuántas porciones necesitas y te ayudamos a definir el tamaño ideal o una combinación de pisos para tus invitados.
+          </p>
+          <div class="catalogo-celebracion-acciones">
+            <a href="#calculadora-tamano" class="btn btn-primario">Calcular porciones</a>
+            <a
+              href="https://wa.me/50684267372?text=Hola%20Pasteler%C3%ADa%20Las%20Esmeraldas%2C%20necesito%20cotizar%20un%20queque%20para%20una%20celebraci%C3%B3n%20grande."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secundario"
+            >
+              Consultar por WhatsApp
+            </a>
           </div>
         </article>
 
@@ -363,7 +439,7 @@
     </section>
 
     <!-- =========================================================
-    SECCIÓN 3: CALCULADORA DE PORCIONES Y PISOS + NOTAS DE RETIRO
+    SECCIÓN 4: CALCULADORA DE PORCIONES Y PISOS + NOTAS DE RETIRO
          ========================================================= -->
     <section id="calculadora-tamano" class="catalogo-notas-banda" aria-label="Calculadora de tamaño de queque y retiro">
       <div class="calc-contenedor">
@@ -428,21 +504,316 @@
     </section>
 
     <!-- =========================================================
-    SECCIÓN 4: PUENTE HACIA QUEQUES PERSONALIZADOS
+          SECCIÓN 5: QUEQUES PERSONALIZADOS (INTEGRADO)
          ========================================================= -->
-    <section class="contenedor catalogo-personalizados-puente">
-      <div class="catalogo-puente-caja">
-        <span class="eyebrow-seccion">Diseños a la Medida • 48 h de Anticipación</span>
-        <h2 class="titulo-seccion">¿Buscas un Diseño Personalizado?</h2>
+
+         <section id="sec-personalizados" class="contenedor pers-bloque">
+      <div class="pers-bloque-encabezado">
+        <span class="eyebrow-seccion">Diseños a la Medida • Mínimo 48 Horas de Anticipación</span>
+        <h2 class="titulo-seccion">Queques Personalizados</h2>
         <p class="subtitulo-seccion">
-          Si deseas una temática especial, impresión en hoja de arroz, números de chocolate, confitillo o una combinación de colores específica, preparamos tu queque sobre cualquiera de nuestros tamaños base.
+          Horneados con ingredientes reales y cubiertos con lustre de mantequilla artesanal. Adaptamos tu idea sobre nuestras bases tradicionales con técnicas decorativas y rellenos hechos en casa.
         </p>
-        <a href="personalizados.html" class="btn btn-secundario">Explorar Queques Personalizados</a>
+      </div>
+
+      <!-- Sub-bloque 1: Infantiles -->
+      <div id="sec-infantiles" class="pers-subbloque">
+        <div class="pers-bloque-encabezado">
+          <h3 class="titulo-seccion">Infantiles</h3>
+          <p class="subtitulo-seccion">
+            Cumpleaños llenos de color, personajes y detalles pensados para sorprender a los más pequeños.
+          </p>
+        </div>
+
+        <div class="pers-grid">
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/arroz.webp" alt="Queque con impresión en hoja de arroz">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Técnica · Hoja de Arroz</span>
+              <h4>Temáticos con Hoja de Arroz</h4>
+              <p>
+                Impresión comestible en hoja de arroz con el personaje o ilustración favorita del cumpleañero, acompañada de bordes y combinaciones de color en lustre de mantequilla.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Infantil - Hoja de Arroz)', 'Por definir', '')"
+                >
+                  Cotizar o Pedir este Estilo
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/topper.webp" alt="Queque infantil decorado con toppers personalizados">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Técnica · Toppers y Paleta Viva</span>
+              <h4>Cumpleaños con Toppers</h4>
+              <p>
+                Diseños alegres con <em>toppers</em> decorativos, nombre, edad y degradados de color hechos a medida sobre cualquiera de nuestros tamaños base.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Infantil - Toppers)', 'Por definir', '')"
+                >
+                  Cotizar o Pedir este Estilo
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-bloque 2: Eventos Especiales -->
+    <section id="sec-eventos" class="pers-banda-alterna">
+      <div class="contenedor">
+        <div class="pers-bloque-encabezado">
+          <h3 class="titulo-seccion">Eventos Especiales</h3>
+          <p class="subtitulo-seccion">
+            Acabados delicados, flores y estilo Lambeth para acompañar momentos inolvidables.
+          </p>
+        </div>
+
+        <div class="pers-grid pers-grid-4">
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/boda.webp" alt="Queque personalizado para bodas">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Flores · Estilo Lambeth</span>
+              <h4>Bodas</h4>
+              <p>
+                Tonos sobrios, detalles con flores naturales o decorativas y trazos clásicos en lustre de mantequilla para celebraciones íntimas o familiares.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Boda)', 'Por definir', '')"
+                >
+                  Consultar Boda
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/comunion.webp" alt="Queque personalizado para primera comunión">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Toppers · Detalles Clásicos</span>
+              <h4>Primera Comunión</h4>
+              <p>
+                Acabados blancos, marfil o pastel con <em>toppers</em> conmemorativos, flores sutiles y relieves delicados.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Primera Comunión)', 'Por definir', '')"
+                >
+                  Consultar Comunión
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/revlcn.webp" alt="Queque personalizado para revelación de sexo">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Sorpresa Interior · Toppers</span>
+              <h4>Revelación de Sexo</h4>
+              <p>
+                Exterior neutro elegante con <em>toppers</em> temáticos y relleno o interior teñido del color sorpresa para el momento de partir el queque.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Revelación de Sexo)', 'Por definir', '')"
+                >
+                  Consultar Revelación
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="pers-card">
+            <div class="pers-card-media">
+              <img src="img/personalizados/solt.webp" alt="Queque personalizado para despedida de soltero o soltera">
+            </div>
+            <div class="pers-card-body">
+              <span class="card-etiqueta">Lambeth · Toppers · Temático</span>
+              <h4>Despedida de Soltero(a)</h4>
+              <p>
+                Diseños divertidos, modernos o estilo <em>vintage</em> Lambeth con mensajes personalizados y paleta de colores a tu gusto.
+              </p>
+              <div class="pers-card-acciones">
+                <button
+                  type="button"
+                  class="btn btn-secundario"
+                  onclick="seleccionarProducto('Queque Personalizado (Despedida de Soltero/a)', 'Por definir', '')"
+                >
+                  Consultar Despedida
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sub-bloque 3: Diseños Únicos y A Mano Alzada -->
+    <section id="sec-unicos" class="contenedor pers-bloque">
+      <div class="pers-bloque-encabezado">
+        <h3 class="titulo-seccion">Diseños Únicos y A Mano Alzada</h3>
+        <p class="subtitulo-seccion">
+          ¿Tienes en mente una idea diferente que no encaja en lo tradicional? Lo dibujamos y creamos contigo.
+        </p>
+      </div>
+
+      <div class="pers-grid pers-grid-4">
+        <article class="pers-card">
+          <div class="pers-card-media">
+            <img src="img/personalizados/mano.webp" alt="Queque decorado con dibujo a mano alzada">
+          </div>
+          <div class="pers-card-body">
+            <span class="card-etiqueta">Trazo Libre · Lustre</span>
+            <h4>Dibujo a Mano Alzada</h4>
+            <p>
+              Ilustraciones o motivos dibujados directamente sobre el lustre de mantequilla para quienes buscan un trazo artesanal y original.
+            </p>
+            <div class="pers-card-acciones">
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="seleccionarProducto('Queque Personalizado (Mano Alzada)', 'Por definir', '')"
+              >
+                Cotizar Mano Alzada
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pers-card">
+          <div class="pers-card-media">
+            <img src="img/personalizados/lambeth.webp" alt="Queque con decoración estilo Lambeth">
+          </div>
+          <div class="pers-card-body">
+            <span class="card-etiqueta">Manga Pastelera · Relieves</span>
+            <h4>Estilo Lambeth</h4>
+            <p>
+              Decoración con volantes, grecas y relieves clásicos trabajados con manga pastelera en lustre de mantequilla.
+            </p>
+            <div class="pers-card-acciones">
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="seleccionarProducto('Queque Personalizado (Estilo Lambeth)', 'Por definir', '')"
+              >
+                Cotizar Estilo Lambeth
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pers-card">
+          <div class="pers-card-media">
+            <img src="img/personalizados/idea.webp" alt="Queque diseñado a partir de una referencia del cliente">
+          </div>
+          <div class="pers-card-body">
+            <span class="card-etiqueta">A Tu Medida · Referencia</span>
+            <h4>Tu Propia Referencia</h4>
+            <p>
+              Si tienes una foto, idea o combinación distinta que no encaja en otras categorías, la adaptamos a nuestras bases de queque.
+            </p>
+            <div class="pers-card-acciones">
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="seleccionarProducto('Queque Personalizado (Referencia Propia)', 'Por definir', '')"
+              >
+                Cotizar Idea Propia
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="pers-card">
+          <div class="pers-card-media">
+            <img src="img/personalizados/comb.webp" alt="Queque personalizado con combinación de técnicas">
+          </div>
+          <div class="pers-card-body">
+            <span class="card-etiqueta">Flores · Toppers · Hoja de Arroz</span>
+            <h4>Combinaciones Especiales</h4>
+            <p>
+              Mezcla técnicas como flores, <em>toppers</em> o impresión en hoja de arroz para aniversarios, graduaciones o celebraciones únicas.
+            </p>
+            <div class="pers-card-acciones">
+              <button
+                type="button"
+                class="btn btn-secundario"
+                onclick="seleccionarProducto('Queque Personalizado (Combinación Especial)', 'Por definir', '')"
+              >
+                Cotizar Combinación
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sub-bloque 4: Lustre y Rellenos Artesanales -->
+    <section id="sec-sabores" class="catalogo-notas-banda" aria-label="Lustre y rellenos artesanales">
+      <div class="pers-sabores-header">
+        <span class="eyebrow-seccion">El Sabor de la Casa</span>
+        <h2 class="titulo-seccion">Lustre y Rellenos Artesanales</h2>
+        <p class="subtitulo-seccion">
+          Cada queque personalizado se cubre con nuestro lustre de mantequilla y puedes elegir el relleno que mejor acompañe tu celebración.
+        </p>
+      </div>
+
+      <div class="catalogo-notas-grid">
+        <div class="catalogo-nota-item">
+          <span class="catalogo-nota-eyebrow">Acabado Exterior</span>
+          <h3>Lustre de Mantequilla</h3>
+          <p>
+            Cremoso, suave y equilibrado en dulzor; ideal tanto para acabados lisos y dibujos a mano alzada como para relieves estilo <strong>Lambeth</strong>.
+          </p>
+        </div>
+
+        <div class="catalogo-nota-item">
+          <span class="catalogo-nota-eyebrow">Preparadas en Casa</span>
+          <h3>Jaleas Artesanales</h3>
+          <p>
+            Rellenos frutales elaborados artesanalmente con fruta natural en dos opciones clásicas: <strong>jalea de fresa</strong> o <strong>jalea de piña</strong>.
+          </p>
+        </div>
+
+        <div class="catalogo-nota-item">
+          <span class="catalogo-nota-eyebrow">Receta Tradicional</span>
+          <h3>Leche Condensada Saborizada</h3>
+          <p>
+            Nuestro relleno tradicional de leche condensada cocida, disponible también con saborizantes artesanales de <strong>coco</strong> o <strong>higos</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================
-    SECCIÓN 5: LLAMADO FINAL A ORDENAR / CONTACTO RÁPIDO
+    SECCIÓN 6: LLAMADO FINAL A ORDENAR / CONTACTO RÁPIDO
          ========================================================= -->
     <section class="catalogo-cierre-banda">
       <div class="catalogo-cierre-inner">
