@@ -60,6 +60,17 @@ const TELEFONO_WA_COMPLETO = `506${NUMERO_WHATSAPP}`;
 
 // 3. Función para llevar un producto elegido al formulario de pedidos
 function seleccionarProducto(nombreProducto, precioBase, porcionesSugeridas) {
+  // Auto-corrige si llegan invertidos (porciones en 2do parámetro y precio en 3ro)
+  if (
+    typeof precioBase === "string" &&
+    /porci[oó]n/i.test(precioBase) &&
+    (!porcionesSugeridas || /₡|^\d/.test(String(porcionesSugeridas).trim()))
+  ) {
+    const temp = precioBase;
+    precioBase = porcionesSugeridas || "";
+    porcionesSugeridas = temp;
+  }
+
   const selectProducto = document.getElementById("producto");
   const inputMonto = document.getElementById("monto_estimado");
   const inputDetalles = document.getElementById("detalles");
@@ -90,7 +101,7 @@ function seleccionarProducto(nombreProducto, precioBase, porcionesSugeridas) {
     valorFinalSelect = nombreProducto;
   } else if (opcionesDisponibles.includes(productoBase)) {
     valorFinalSelect = productoBase;
-} else if (nombreProducto) {
+  } else if (nombreProducto) {
     const nuevaOpcion = new Option(nombreProducto, nombreProducto);
     if (porcionesSugeridas) nuevaOpcion.setAttribute("data-porciones", porcionesSugeridas);
     if (precioBase) nuevaOpcion.setAttribute("data-precio", precioBase);
@@ -376,37 +387,37 @@ if (selectProductoEl) {
     const inputMonto = document.getElementById("monto_estimado");
 
     if (inputMonto) {
-    inputMonto.value = precioBase || "Por definir";
-  }
+      inputMonto.value = precioBase || "Por definir";
+    }
 
- actualizarResumenProducto(
-    this.value,
-    opcionSeleccionada.getAttribute("data-porciones") || "",
-    precioBase || ""
-  );
-
-  if (!(this.value || "").toLowerCase().includes("personalizado")) {
-  tecnicaPersonalizadaActiva = "";
-}
-
-  const panelPorcionesPedido = document.getElementById("panel-porciones-pedido");
-if (panelPorcionesPedido) {
-  const valorLower = (this.value || "").toLowerCase();
-  const mostrarCalculadora =
-    this.value === "Queque mayor a 20 porciones" ||
-    valorLower.includes("personalizado");
-
-  panelPorcionesPedido.classList.toggle("oculto", !mostrarCalculadora);
-
-  if (mostrarCalculadora && window.resultadoPedidoEspecial && !window.resultadoPedidoEspecial.excedeMaximo) {
-    if (inputMonto) inputMonto.value = String(window.resultadoPedidoEspecial.precio);
     actualizarResumenProducto(
-      window.resultadoPedidoEspecial.nombre,
-      `${window.resultadoPedidoEspecial.porciones} porciones`,
-      String(window.resultadoPedidoEspecial.precio)
+      this.value,
+      opcionSeleccionada.getAttribute("data-porciones") || "",
+      precioBase || ""
     );
-  }
-}
+
+    if (!(this.value || "").toLowerCase().includes("personalizado")) {
+      tecnicaPersonalizadaActiva = "";
+    }
+
+    const panelPorcionesPedido = document.getElementById("panel-porciones-pedido");
+    if (panelPorcionesPedido) {
+      const valorLower = (this.value || "").toLowerCase();
+      const mostrarCalculadora =
+        this.value === "Queque mayor a 20 porciones" ||
+        valorLower.includes("personalizado");
+
+      panelPorcionesPedido.classList.toggle("oculto", !mostrarCalculadora);
+
+      if (mostrarCalculadora && window.resultadoPedidoEspecial && !window.resultadoPedidoEspecial.excedeMaximo) {
+        if (inputMonto) inputMonto.value = String(window.resultadoPedidoEspecial.precio);
+        actualizarResumenProducto(
+          window.resultadoPedidoEspecial.nombre,
+          `${window.resultadoPedidoEspecial.porciones} porciones`,
+          String(window.resultadoPedidoEspecial.precio)
+        );
+      }
+    }
 
     if (opcionesQuequeEl) {
       const esQueque = this.value.toLowerCase().includes("queque");
@@ -682,7 +693,7 @@ if (formularioPedidoEl) {
       if (rellenoEl) rellenoEl.value = "Leche condensada";
       const montoEl = document.getElementById("monto_estimado");
       if (montoEl) montoEl.value = "Por definir";
-     if (opcionesQuequeEl) opcionesQuequeEl.classList.add("oculto");
+      if (opcionesQuequeEl) opcionesQuequeEl.classList.add("oculto");
       if (panelPersonalizadoEl) panelPersonalizadoEl.classList.add("oculto");
       if (inputColorSeleccionado) inputColorSeleccionado.value = "";
       if (inputColorOtro) inputColorOtro.classList.add("oculto");
@@ -739,7 +750,7 @@ if (formularioPedidoEl) {
   }
 })();
 
-  // 8. Filtros de categorías tipo pestaña en el Catálogo y Personalizados
+// 8. Filtros de categorías tipo pestaña en el Catálogo y Personalizados
 (function () {
   const navWrap = document.getElementById("catalogoNavegacionWrap");
   if (!navWrap) return;
@@ -1112,8 +1123,22 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Interactividad de Favoritos de la Casa (Mosaico 2x2)
+// Interactividad de Favoritos de la Casa (Mosaico 2x2) y Navbar Hero
 document.addEventListener("DOMContentLoaded", () => {
+  const navbarHero = document.getElementById("navbarPrincipal");
+  if (navbarHero && navbarHero.classList.contains("navbar-hero")) {
+    const actualizarNavbarScroll = () => {
+      if (window.scrollY > 60) {
+        navbarHero.classList.add("navbar--fija");
+      } else {
+        navbarHero.classList.remove("navbar--fija");
+      }
+    };
+
+    actualizarNavbarScroll();
+    window.addEventListener("scroll", actualizarNavbarScroll, { passive: true });
+  }
+
   const tiles = document.querySelectorAll(".favorito-tile");
   if (!tiles.length) return;
 
@@ -1143,7 +1168,6 @@ document.addEventListener("DOMContentLoaded", () => {
       detalles.hidden = false;
       btnOrdenar.hidden = false;
 
-      // Envía los datos seleccionados a pedidos.html
       const params = new URLSearchParams({
         producto: tile.dataset.producto || "",
         porciones: tile.dataset.porcionesNum || "",
@@ -1190,8 +1214,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!checkPisos || !imgResumen) return;
 
-  const IMG_VARIOS_PISOS = "img/personalizados/dospisos.webp"; // Ajusta al nombre real de tu archivo
-  const IMG_BASE_GRANDE = "img/catalogo/especiales.webp"; // Foto al desmarcar la casilla
+  const IMG_VARIOS_PISOS = "img/personalizados/dospisos.webp";
+  const IMG_BASE_GRANDE = "img/catalogo/especiales.webp";
 
   function actualizarImagenPisos() {
     if (checkPisos.checked) {
@@ -1209,3 +1233,213 @@ document.addEventListener("DOMContentLoaded", () => {
 
   checkPisos.addEventListener("change", actualizarImagenPisos);
 });
+
+// Imagen dinámica Decoración Tradicional con botones
+document.addEventListener("DOMContentLoaded", () => {
+  const botones = document.querySelectorAll(".trad-opcion");
+  const imgEl = document.getElementById("tradImagen");
+  const tituloEl = document.getElementById("tradTitulo");
+  const descEl = document.getElementById("tradDescripcion");
+  const btnPedir = document.getElementById("btnPedirTrad");
+
+  if (!botones.length || !imgEl || !tituloEl || !descEl || !btnPedir) return;
+
+  const DEFAULT_IMG = "img/default.webp";
+
+  const datosTradicionales = {
+    mini: {
+      nombre: "Queque Mini",
+      porciones: "2 porciones",
+      imagen: "img/catalogo/qmin.webp",
+      descripcion: "Ideal para reuniones pequeñas o un detalle tradicional. Miga suave, relleno de leche condensada, lustre de mantequilla, color y confitillo."
+    },
+    pequeno: {
+      nombre: "Queque Pequeño",
+      porciones: "10 a 12 porciones",
+      imagen: "img/catalogo/qpeq.webp",
+      descripcion: "El tamaño clásico para celebraciones en casa. Combina nuestro queque tradicional con relleno de leche condensada, lustre de mantequilla y confitillo."
+    },
+    mediano: {
+      nombre: "Queque Mediano",
+      porciones: "12 a 14 porciones",
+      imagen: "img/catalogo/qmed.webp",
+      descripcion: "Pensado para compartir en familia con mayor rendimiento. Conserva el relleno de leche condensada, lustre artesanal, color y toque de confitillo."
+    }
+  };
+
+  let elegido = {
+    nombre: "Queque Tradicional",
+    porciones: "Por definir"
+  };
+
+  botones.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.tamano;
+      const info = datosTradicionales[key];
+      if (!info) return;
+
+      botones.forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+
+      tituloEl.textContent = info.nombre;
+      descEl.textContent = info.descripcion;
+      btnPedir.textContent = `Pedir ${info.nombre}`;
+      elegido = { nombre: info.nombre, porciones: info.porciones };
+
+      imgEl.classList.add("cambiando");
+      setTimeout(() => {
+        imgEl.src = info.imagen || DEFAULT_IMG;
+        imgEl.onerror = () => {
+          imgEl.onerror = null;
+          imgEl.src = DEFAULT_IMG;
+        };
+        imgEl.classList.remove("cambiando");
+      }, 110);
+    });
+  });
+
+  btnPedir.addEventListener("click", () => {
+    if (typeof seleccionarProducto === "function") {
+      seleccionarProducto(elegido.nombre, "", elegido.porciones);
+    } else {
+      window.location.href = "pedidos.html";
+    }
+  });
+});
+
+/* =========================================================
+   SELECTOR DE QUEQUES GRANDES (GRANDE A 32)
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  const botonesGrande = document.querySelectorAll(".grande-opcion");
+  const grandeImagen = document.getElementById("grandeImagen");
+  const grandeDescripcion = document.getElementById("grandeDescripcion");
+  const btnPedirGrande = document.getElementById("btnPedirGrande");
+
+  if (!botonesGrande.length || !grandeImagen) return;
+
+  const datosGrandes = {
+    grande: {
+      nombre: "Queque Grande",
+      porciones: "20 a 24 porciones",
+      precio: "17000",
+      imagen: "img/catalogo/qgrd.webp",
+      alt: "Queque Grande redondo con decoración tradicional",
+      descripcion: "<strong>Queque Grande (Redondo):</strong> ideal para 20 a 24 porciones. Horneado con ingredientes reales, relleno de leche condensada cocida y lustre de mantequilla artesanal.",
+      textoBoton: "Pedir Queque Grande"
+    },
+    20: {
+      nombre: "Queque 20",
+      porciones: "25 porciones",
+      precio: "20000",
+      imagen: "img/catalogo/q20.webp",
+      alt: "Queque tamaño 20 cuadrado con decoración tradicional",
+      descripcion: "<strong>Tamaño 20 (Cuadrado):</strong> opción clásica en formato cuadrado para reuniones familiares. Disponible con decoración tradicional o personalizada (mínimo 48 horas de anticipación).",
+      textoBoton: "Pedir Tamaño 20"
+    },
+    24: {
+      nombre: "Queque 24",
+      porciones: "30 porciones",
+      precio: "24000",
+      imagen: "img/catalogo/q24.webp",
+      alt: "Queque tamaño 24 cuadrado con decoración tradicional",
+      descripcion: "<strong>Tamaño 24 (Cuadrado):</strong> excelente rendimiento para celebraciones medianas y cumpleaños. Relleno tradicional de leche condensada y lustre de mantequilla.",
+      textoBoton: "Pedir Tamaño 24"
+    },
+    28: {
+      nombre: "Queque 28",
+      porciones: "35 porciones",
+      precio: "28000",
+      imagen: "img/catalogo/q28.webp",
+      alt: "Queque tamaño 28 cuadrado con decoración tradicional",
+      descripcion: "<strong>Tamaño 28 (Cuadrado):</strong> pensado para fiestas y eventos con bastantes invitados. Se prepara bajo pedido con al menos 48 horas de anticipación.",
+      textoBoton: "Pedir Tamaño 28"
+    },
+    32: {
+      nombre: "Queque 32",
+      porciones: "40 porciones",
+      precio: "32000",
+      imagen: "img/catalogo/q32.webp",
+      alt: "Queque tamaño 32 cuadrado con decoración tradicional",
+      descripcion: "<strong>Tamaño 32 (Cuadrado):</strong> nuestro formato cuadrado de mayor capacidad para grandes celebraciones y actividades especiales.",
+      textoBoton: "Pedir Tamaño 32"
+    }
+  };
+
+  let elegidoGrande = {
+    nombre: "Queque Grande",
+    porciones: "20 a 24 porciones",
+    precio: "17000"
+  };
+
+  botonesGrande.forEach((boton) => {
+    boton.addEventListener("click", () => {
+      const tamano = boton.dataset.tamano;
+      const info = datosGrandes[tamano];
+      if (!info) return;
+
+      botonesGrande.forEach((b) => b.classList.remove("activo"));
+      boton.classList.add("activo");
+
+      elegidoGrande = {
+        nombre: info.nombre,
+        porciones: info.porciones,
+        precio: info.precio
+      };
+
+      grandeImagen.classList.add("cambiando");
+      setTimeout(() => {
+        grandeImagen.src = info.imagen;
+        grandeImagen.alt = info.alt;
+        grandeImagen.classList.remove("cambiando");
+      }, 150);
+
+      if (grandeDescripcion) {
+        grandeDescripcion.innerHTML = info.descripcion;
+      }
+      if (btnPedirGrande) {
+        btnPedirGrande.textContent = info.textoBoton;
+      }
+    });
+  });
+
+  if (btnPedirGrande) {
+    btnPedirGrande.addEventListener("click", () => {
+      if (typeof seleccionarProducto === "function") {
+        seleccionarProducto(elegidoGrande.nombre, elegidoGrande.precio, elegidoGrande.porciones);
+      } else {
+        window.location.href = "pedidos.html";
+      }
+    });
+  }
+});
+
+/* =========================================================
+   PÁGINA DE PERSONALIZADOS
+   ========================================================= */
+
+   // Ajustar altura de la franja lateral en personalizados.html hasta la mitad de #sec-infantiles
+   
+(function () {
+  const franja = document.querySelector(".franja-lateral-pers");
+  const mainEl = franja ? franja.closest("main") : null;
+  const secInfantiles = document.getElementById("sec-infantiles");
+  if (!franja || !mainEl || !secInfantiles) return;
+
+  function actualizarAlturaFranja() {
+    if (window.innerWidth < 900) {
+      franja.style.removeProperty("--alto-franja-pers");
+      return;
+    }
+    const mainRect = mainEl.getBoundingClientRect();
+    const secRect = secInfantiles.getBoundingClientRect();
+    const inicioSec = secRect.top - mainRect.top;
+    const mitadSec = secRect.height / 2;
+    const altoTotal = Math.max(200, Math.round(inicioSec + mitadSec));
+    franja.style.setProperty("--alto-franja-pers", `${altoTotal}px`);
+  }
+
+  window.addEventListener("load", actualizarAlturaFranja);
+  window.addEventListener("resize", actualizarAlturaFranja);
+  actualizarAlturaFranja();
+})();

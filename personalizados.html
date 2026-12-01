@@ -4,19 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Queques Personalizados | Pastelería Las Esmeraldas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- 1. Encabezado / Navbar -->
+  <!-- 1. Encabezado -->
+
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="index.html" class="logo-link">
-        <img src="img/logo-clasico.png" alt="Pastelería Las Esmeraldas - Queques Especiales" class="logo-img">
+      <a href="index.html" class="logo-link logo-texto" aria-label="Pastelería Las Esmeraldas - Inicio">
+        <span class="logo-pre">Pastelería</span>
+        <span class="logo-marca">Las Esmeraldas</span>
+        <span class="logo-anio">Desde 1980</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="catalogo.html">Catálogo</a>
-        <a href="personalizados.html">Personalizados</a>
+        <a href="personalizados.html" class="activo">Personalizados</a>
         <a href="pedidos.html">Pedidos</a>
         <a href="nosotros.html">Nosotros</a>
       </nav>
@@ -24,199 +30,194 @@
   </header>
 
   <main>
+
     <!-- =========================================================
     SECCIÓN 1: ENCABEZADO EDITORIAL DE PERSONALIZADOS
          ========================================================= -->
-    <section class="catalogo-hero">
-      <div class="catalogo-hero-inner">
-        <div class="catalogo-hero-centro">
-          <span class="eyebrow-seccion">Diseños a la Medida • Mínimo 48 Horas de Anticipación</span>
-          <h1 class="titulo-seccion catalogo-titulo">Queques Personalizados</h1>
-          <p class="subtitulo-seccion catalogo-subtitulo">
-            Horneados con ingredientes reales y cubiertos con lustre de mantequilla artesanal. Adaptamos tu idea sobre nuestras bases tradicionales con técnicas decorativas y rellenos hechos en casa.
-          </p>
+
+    <!-- Franja vertical decorativa de fondo -->
+    <div class="franja-lateral-pers" aria-hidden="true"></div>
+
+    <!-- imagen lado izquierdo del banner -->
+
+    <section class="catalogo-hero pers-hero">
+      <div class="pers-hero-superior">
+        <div class="pers-hero-media">
+          <img src="img/personalizados/hero-atelier.webp" alt="Queque decorado con lustre artesanal y detalles en tonos suaves">
+        </div>
+        <div class="pers-hero-titulo-col">
+          <div class="pers-hero-texto-stack">
+            <span class="eyebrow-seccion">Diseños a la Medida • Mínimo 48 Horas de Anticipación</span>
+            <h1 class="titulo-seccion catalogo-titulo">Queques Personalizados</h1>
+            <p class="subtitulo-seccion catalogo-subtitulo">
+              Horneados con ingredientes reales y cubiertos con lustre de mantequilla artesanal. Adaptamos tu idea sobre nuestras bases tradicionales con técnicas decorativas y rellenos hechos en casa.
+            </p>
+          </div>
         </div>
       </div>
 
-      <!-- Anclas rápidas a las 3 categorías y sabores -->
+      <!-- Anclas rápidas a las categorías y sabores -->
       <div class="catalogo-navegacion-wrap" id="catalogoNavegacionWrap">
         <nav class="catalogo-filtros" aria-label="Navegar secciones de personalizados">
-          <a href="#sec-infantiles" class="filtro-btn activo" style="text-decoration: none;">Infantiles</a>
-          <a href="#sec-eventos" class="filtro-btn" style="text-decoration: none;">Eventos Especiales</a>
-          <a href="#sec-unicos" class="filtro-btn" style="text-decoration: none;">Diseños Únicos</a>
-          <a href="#sec-sabores" class="filtro-btn" style="text-decoration: none;">Lustre y Rellenos</a>
+          <a href="#sec-infantiles" class="filtro-btn">Infantiles</a>
+          <a href="#sec-eventos" class="filtro-btn">Eventos Especiales</a>
+          <a href="#sec-unicos" class="filtro-btn">Diseños Únicos</a>
+          <a href="#sec-sabores" class="filtro-btn">Lustre y Rellenos</a>
         </nav>
       </div>
     </section>
 
     <!-- =========================================================
-    SECCIÓN 2: BLOQUE 1 — INFANTILES
+    SECCIÓN 2: BLOQUE 1 — IMPRESIONES Y TOPPERS
          ========================================================= -->
-    <section id="sec-infantiles" class="contenedor pers-bloque">
-      <div class="pers-bloque-encabezado">
-        <h2 class="titulo-seccion">Infantiles</h2>
-        <p class="subtitulo-seccion">
-          Cumpleaños llenos de color, personajes y detalles pensados para sorprender a los más pequeños.
-        </p>
-      </div>
 
-      <div class="pers-grid">
-        <!-- Tarjeta Infantil 1: Hoja de Arroz -->
-        <article class="pers-card">
-          <div class="pers-card-media">
-            <img src="img/personalizados/arroz.webp" alt="Queque con impresión en hoja de arroz">
-          </div>
-          <div class="pers-card-body">
-            <span class="card-etiqueta">Técnica · Hoja de Arroz</span>
-            <h3>Temáticos con Hoja de Arroz</h3>
-            <p>
-              Impresión comestible en hoja de arroz con el personaje o ilustración favorita del cumpleañero, acompañada de bordes y combinaciones de color en lustre de mantequilla.
-            </p>
-            <div class="pers-card-acciones">
-              <button
-                type="button"
-                class="btn btn-secundario"
-                onclick="seleccionarProducto('Queque Personalizado (Infantil - Hoja de Arroz)', 'Por definir', '')"
-              >
-                Cotizar o Pedir este Estilo
-              </button>
+    <!-- =========================================================
+    SECCIÓN 2: BLOQUE 1 — IMPRESIONES Y TOPPERS
+         ========================================================= -->
+    <section id="sec-infantiles" class="contenedor pers-bloque pers-impresiones-toppers">
+      <div class="pers-infantiles-layout">
+        <div class="pers-bloque-encabezado">
+          <span class="eyebrow-seccion">Celebraciones Pequeñas · Color y Detalle</span>
+          <h2 class="titulo-seccion">Impresiones y Toppers</h2>
+          <div class="pers-subtitulo-a4">
+            <div class="pers-a4-silueta pers-a4-inline" aria-hidden="true">
+              <svg viewBox="0 0 64 90.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 2H46L60 16V88.5H4V2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M46 2V16H60" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <line x1="13" y1="34" x2="51" y2="34" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.65"/>
+                <line x1="13" y1="45" x2="46" y2="45" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
+                <line x1="13" y1="55" x2="42" y2="55" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
+              </svg>
+              <span>A4</span>
             </div>
+            <p class="subtitulo-seccion">
+              Preparamos tu diseño en formato A4 —con tintas comestibles en hoja de arroz o recortado a mano para <em>toppers</em>— sobre nuestras bases tradicionales.
+            </p>
           </div>
-        </article>
+        </div>
 
-        <!-- Tarjeta Infantil 2: Toppers y Color -->
-        <article class="pers-card">
-          <div class="pers-card-media">
-            <img src="img/personalizados/topper.webp" alt="Queque infantil decorado con toppers personalizados">
-          </div>
-          <div class="pers-card-body">
-            <span class="card-etiqueta">Técnica · Toppers y Paleta Viva</span>
-            <h3>Cumpleaños con Toppers</h3>
-            <p>
-              Diseños alegres con <em>toppers</em> decorativos, nombre, edad y degradados de color hechos a medida sobre cualquiera de nuestros tamaños base.
-            </p>
-            <div class="pers-card-acciones">
-              <button
-                type="button"
-                class="btn btn-secundario"
-                onclick="seleccionarProducto('Queque Personalizado (Infantil - Toppers)', 'Por definir', '')"
-              >
-                Cotizar o Pedir este Estilo
-              </button>
+        <div class="pers-esp-grid">
+          <!-- Tarjeta 1: Hoja de Arroz -->
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Impresión en Hoja de Arroz)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Temáticos con Hoja de Arroz"
+          >
+            <div class="pers-esp-media">
+              <img src="img/personalizados/arroz.webp" alt="Queque con impresión en hoja de arroz">
             </div>
-          </div>
-        </article>
+            <div class="pers-esp-pie">
+              <span class="card-etiqueta">Hoja de Arroz</span>
+              <h3>Temáticos con Hoja de Arroz</h3>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Toppers y Color -->
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Cumpleaños con Toppers)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Cumpleaños con Toppers"
+          >
+            <div class="pers-esp-media">
+              <img src="img/personalizados/topper.webp" alt="Queque decorado con toppers personalizados">
+            </div>
+            <div class="pers-esp-pie">
+              <span class="card-etiqueta">Toppers y Paleta Viva</span>
+              <h3>Cumpleaños con Toppers</h3>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- =========================================================
     SECCIÓN 3: BLOQUE 2 — EVENTOS ESPECIALES
          ========================================================= -->
-    <section id="sec-eventos" class="pers-banda-alterna">
+    <section id="sec-eventos" class="pers-banda-alterna pers-eventos-esp">
       <div class="contenedor">
         <div class="pers-bloque-encabezado">
+          <span class="eyebrow-seccion">Celebraciones · Flores y Relieves</span>
           <h2 class="titulo-seccion">Eventos Especiales</h2>
           <p class="subtitulo-seccion">
             Acabados delicados, flores y estilo Lambeth para acompañar momentos inolvidables.
           </p>
         </div>
 
-        <div class="pers-grid pers-grid-4">
+        <div class="pers-esp-grid-4">
           <!-- 1. Bodas -->
-          <article class="pers-card">
-            <div class="pers-card-media">
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Boda)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Bodas"
+          >
+            <div class="pers-esp-media">
               <img src="img/personalizados/boda.webp" alt="Queque personalizado para bodas">
             </div>
-            <div class="pers-card-body">
+            <div class="pers-esp-pie">
               <span class="card-etiqueta">Flores · Estilo Lambeth</span>
               <h3>Bodas</h3>
-              <p>
-                Tonos sobrios, detalles con flores naturales o decorativas y trazos clásicos en lustre de mantequilla para celebraciones íntimas o familiares.
-              </p>
-              <div class="pers-card-acciones">
-                <button
-                  type="button"
-                  class="btn btn-secundario"
-                  onclick="seleccionarProducto('Queque Personalizado (Boda)', 'Por definir', '')"
-                >
-                  Consultar Boda
-                </button>
-              </div>
             </div>
           </article>
 
           <!-- 2. Primera Comunión -->
-          <article class="pers-card">
-            <div class="pers-card-media">
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Primera Comunión)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Primera Comunión"
+          >
+            <div class="pers-esp-media">
               <img src="img/personalizados/comunion.webp" alt="Queque personalizado para primera comunión">
             </div>
-            <div class="pers-card-body">
+            <div class="pers-esp-pie">
               <span class="card-etiqueta">Toppers · Detalles Clásicos</span>
               <h3>Primera Comunión</h3>
-              <p>
-                Acabados blancos, marfil o pastel con <em>toppers</em> conmemorativos, flores sutiles y relieves delicados.
-              </p>
-              <div class="pers-card-acciones">
-                <button
-                  type="button"
-                  class="btn btn-secundario"
-                  onclick="seleccionarProducto('Queque Personalizado (Primera Comunión)', 'Por definir', '')"
-                >
-                  Consultar Comunión
-                </button>
-              </div>
             </div>
           </article>
 
           <!-- 3. Revelación de Sexo -->
-          <article class="pers-card">
-            <div class="pers-card-media">
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Revelación de Sexo)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Revelación de Sexo"
+          >
+            <div class="pers-esp-media">
               <img src="img/personalizados/revlcn.webp" alt="Queque personalizado para revelación de sexo">
             </div>
-            <div class="pers-card-body">
+            <div class="pers-esp-pie">
               <span class="card-etiqueta">Sorpresa Interior · Toppers</span>
               <h3>Revelación de Sexo</h3>
-              <p>
-                Exterior neutro elegante con <em>toppers</em> temáticos y relleno o interior teñido del color sorpresa para el momento de partir el queque.
-              </p>
-              <div class="pers-card-acciones">
-                <button
-                  type="button"
-                  class="btn btn-secundario"
-                  onclick="seleccionarProducto('Queque Personalizado (Revelación de Sexo)', 'Por definir', '')"
-                >
-                  Consultar Revelación
-                </button>
-              </div>
             </div>
           </article>
 
           <!-- 4. Despedida de Soltero(a) -->
-          <article class="pers-card">
-            <div class="pers-card-media">
+          <article
+            class="pers-esp-tarjeta"
+            data-estilo="Queque Personalizado (Despedida de Soltero/a)"
+            role="button"
+            tabindex="0"
+            aria-label="Ver detalles de Despedida de Soltero o Soltera"
+          >
+            <div class="pers-esp-media">
               <img src="img/personalizados/solt.webp" alt="Queque personalizado para despedida de soltero o soltera">
             </div>
-            <div class="pers-card-body">
+            <div class="pers-esp-pie">
               <span class="card-etiqueta">Lambeth · Toppers · Temático</span>
               <h3>Despedida de Soltero(a)</h3>
-              <p>
-                Diseños divertidos, modernos o estilo <em>vintage</em> Lambeth con mensajes personalizados y paleta de colores a tu gusto.
-              </p>
-              <div class="pers-card-acciones">
-                <button
-                  type="button"
-                  class="btn btn-secundario"
-                  onclick="seleccionarProducto('Queque Personalizado (Despedida de Soltero/a)', 'Por definir', '')"
-                >
-                  Consultar Despedida
-                </button>
-              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
-
     <!-- =========================================================
     SECCIÓN 4: BLOQUE 3 — DISEÑOS ÚNICOS / A MANO ALZADA
          ========================================================= -->
@@ -406,25 +407,18 @@
     SECCIÓN 6: LLAMADO FINAL A ORDENAR
          ========================================================= -->
     <section class="catalogo-cierre-banda">
-      <div class="catalogo-cierre-inner">
-        <span class="eyebrow-seccion">Encargos con 48 h de Anticipación</span>
-        <h2>¿Listo para darle forma a tu queque?</h2>
-        <p>
-          Indícanos la cantidad de porciones, el estilo decorativo y el relleno de tu preferencia en el formulario de pedidos, o escríbenos para asesorarte con tu idea.
-        </p>
-        <div class="catalogo-cierre-acciones">
+
+      <div class="catalogo-cierre-acciones">
           <a href="pedidos.html" class="btn btn-primario">Iniciar mi Pedido Personalizado</a>
           <a
             href="https://wa.me/50684267372?text=Hola%20Pasteler%C3%ADa%20Las%20Esmeraldas%2C%20quisiera%20cotizar%20un%20queque%20personalizado."
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-secundario"
+            class="btn btn-primario"
           >
             Cotizar por WhatsApp
           </a>
         </div>
-        <span class="catalogo-cierre-nota">Retiro en Desamparados · Confirmación con adelanto por SINPE Móvil</span>
-      </div>
     </section>
   </main>
 

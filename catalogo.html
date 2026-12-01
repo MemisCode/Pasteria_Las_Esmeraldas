@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo Artesanal | Pastelería Las Esmeraldas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Raleway:wght@200;300;400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,11 +14,13 @@
   <!-- 1. Encabezado / Navbar -->
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="index.html" class="logo-link">
-        <img src="img/logo-clasico.png" alt="Pastelería Las Esmeraldas - Queques Especiales" class="logo-img">
+      <a href="index.html" class="logo-link logo-texto" aria-label="Pastelería Las Esmeraldas - Inicio">
+        <span class="logo-pre">Pastelería</span>
+        <span class="logo-marca">Las Esmeraldas</span>
+        <span class="logo-anio">Desde 1980</span>
       </a>
-      <nav class="nav-links">
-        <a href="catalogo.html">Catálogo</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="catalogo.html" class="activo">Catálogo</a>
         <a href="personalizados.html">Personalizados</a>
         <a href="pedidos.html">Pedidos</a>
         <a href="nosotros.html">Nosotros</a>
@@ -28,13 +33,18 @@
     SECCIÓN 1: ENCABEZADO EDITORIAL DE CATÁLOGO + FILTROS
          ========================================================= -->
     <section class="catalogo-hero">
-      <div class="catalogo-hero-inner">
-        <!-- Bloque central del título -->
-        <div class="catalogo-hero-centro">
-          <h1 class="titulo-seccion catalogo-titulo">Catálogo</h1>
-          <p class="subtitulo-seccion catalogo-subtitulo">
-            Queques tradicionales, arrollados y postres horneados diariamente con harina, huevos, leche y mantequilla reales, sin mejorantes ni preservantes.
-          </p>
+      <div class="catalogo-hero-banner">
+        <div class="catalogo-hero-inner">
+          <div class="catalogo-hero-centro">
+            <h1 class="titulo-seccion catalogo-titulo">Catálogo</h1>
+            <p class="subtitulo-seccion catalogo-subtitulo">
+              Queques tradicionales, arrollados y postres horneados diariamente con harina, huevos, leche y mantequilla reales, sin mejorantes ni preservantes.
+            </p>
+          </div>
+        </div>
+
+        <div class="catalogo-hero-media" aria-hidden="true">
+          <img src="img/default.webp" alt="">
         </div>
       </div>
 
@@ -42,10 +52,10 @@
       <div class="catalogo-navegacion-wrap" id="catalogoNavegacionWrap">
         <nav class="catalogo-filtros" aria-label="Filtrar productos por categoría">
           <button type="button" class="filtro-btn activo" data-filtro="todos">
-            Todos <span class="filtro-conteo">(13)</span>
+            Todos <span class="filtro-conteo">(9)</span>
           </button>
           <button type="button" class="filtro-btn" data-filtro="queques">
-            Queques <span class="filtro-conteo">(8)</span>
+            Queques <span class="filtro-conteo">(4)</span>
           </button>
           <button type="button" class="filtro-btn" data-filtro="especiales">
             Especiales <span class="filtro-conteo">(1)</span>
@@ -64,143 +74,168 @@
     </section>
 
     <!-- =========================================================
-    SECCIÓN 2: VITRINA DE PRODUCTOS (NOMBRE ARRIBA IZQ / FOTO / PORCIONES ABAJO DER)
+    SECCIÓN: TRADICIONALES SELECTOR DE QUEQUES
          ========================================================= -->
-    <section class="contenedor catalogo-vitrina" aria-label="Lista de productos del catálogo">
-      <div class="catalogo-grid" id="catalogoGrid">
-
-        <!-- 1. Queque Mini -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Mini</h2>
+    <section id="sec-tradicionales" class="franja-trad">
+      <div class="franja-trad-grid">
+        <!-- MITAD IZQUIERDA (50%): Imagen + Botones -->
+        <div class="franja-trad-izq">
+          <div class="franja-trad-foto">
+            <img
+              id="tradImagen"
+              src="img/catalogo/tradicional.webp"
+              alt="Queque con decoración tradicional, lustre de mantequilla y confitillo"
+            >
           </div>
 
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Mini"
-            data-producto="Queque Mini"
-            data-porciones-num="6"
-            data-precio-num="₡4.000"
-            data-titulo="Queque Mini"
-            data-etiqueta="Decoración Tradicional"
-            data-porciones="2 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡4.000"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qmin.webp"
-            data-descripcion="Formato mini elaborado con ingredientes reales, sin mejorantes ni preservantes, ideal para detalles o reuniones pequeñas."
-          >
-            <img src="img/catalogo/qmin.webp" alt="Queque Mini con decoración tradicional">
+          <div class="franja-trad-botones" role="group" aria-label="Seleccionar tamaño tradicional">
+            <button type="button" class="trad-opcion" data-tamano="mini">
+              <span class="trad-cuadro" aria-hidden="true">
+                <img src="img/minisilueta.svg" alt="">
+              </span>
+              <span class="trad-etiqueta">Mini</span>
+            </button>
+
+            <button type="button" class="trad-opcion" data-tamano="pequeno">
+              <span class="trad-cuadro" aria-hidden="true">
+                <img src="img/peqsilueta.svg" alt="">
+              </span>
+              <span class="trad-etiqueta">Pequeño</span>
+            </button>
+
+            <button type="button" class="trad-opcion" data-tamano="mediano">
+              <span class="trad-cuadro" aria-hidden="true">
+                <img src="img/medsilueta.svg" alt="">
+              </span>
+              <span class="trad-etiqueta">Mediano</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MITAD DERECHA (50%): Texto + Botón -->
+        <div class="franja-trad-texto">
+          <span class="eyebrow-seccion">Receta de la Casa · Desde 1980</span>
+          <h2 id="tradTitulo" class="titulo-seccion">Decoración Tradicional</h2>
+          <p id="tradDescripcion" class="tradicional-texto">
+            El sabor que ha acompañado a las familias desde 1980. Nuestro queque clásico combina una miga suave con el tradicional relleno de leche condensada, cubierto en lustre de mantequilla artesanal, detalles en color y el infaltable confitillo. Selecciona un tamaño para ver sus porciones y fotografía.
+          </p>
+          <div class="tradicional-acciones">
+            <button type="button" id="btnPedirTrad" class="btn btn-primario">
+              Pedir Queque Tradicional
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+    SECCIÓN: QUEQUES GRANDES (GRANDE A 32)
+         ========================================================= -->
+    <section id="sec-grandes" class="franja-grande">
+      <div class="franja-grande-grid">
+        <!-- MITAD IZQUIERDA (50%): Encabezado + Botones en fila + Información -->
+        <div class="franja-grande-texto">
+          <span class="eyebrow-seccion calc-eyebrow-mini">TAMAÑOS GRANDES Y VARIOS PISOS</span>
+          <h2 id="grandeTitulo" class="titulo-seccion calc-subtitulo-franja">¿Celebración grande? Dinos cuántas porciones necesitas</h2>
+
+          <div class="franja-grande-botones" role="group" aria-label="Seleccionar tamaño grande">
+            <button type="button" class="grande-opcion" data-tamano="grande">
+              <span class="grande-cuadro" aria-hidden="true">
+                <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="22" y="24" width="36" height="22" rx="4" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M22 30C26 33 30 28 34 31C38 34 42 28 46 31C50 34 54 29 58 31" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="16" y1="48" x2="64" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="grande-etiqueta">Grande</span>
+            </button>
+
+            <button type="button" class="grande-opcion" data-tamano="20">
+              <span class="grande-cuadro" aria-hidden="true">
+                <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="18" y="22" width="44" height="24" rx="4" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M18 28C23 31 27 26 32 29C37 32 41 26 46 29C51 32 56 27 62 29" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="13" y1="48" x2="67" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="grande-etiqueta">20</span>
+            </button>
+
+            <button type="button" class="grande-opcion" data-tamano="24">
+              <span class="grande-cuadro" aria-hidden="true">
+                <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="14" y="20" width="52" height="26" rx="4" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M14 27C20 30 25 24 31 28C37 31 42 25 48 28C54 31 60 26 66 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="10" y1="48" x2="70" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="grande-etiqueta">24</span>
+            </button>
+
+            <button type="button" class="grande-opcion" data-tamano="28">
+              <span class="grande-cuadro" aria-hidden="true">
+                <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="18" width="60" height="28" rx="4" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M10 25C17 29 23 22 30 26C37 30 43 23 50 26C57 30 63 24 70 26" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="7" y1="48" x2="73" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="grande-etiqueta">28</span>
+            </button>
+
+            <button type="button" class="grande-opcion" data-tamano="32">
+              <span class="grande-cuadro" aria-hidden="true">
+                <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="16" width="64" height="30" rx="4" stroke="currentColor" stroke-width="2.4"/>
+                  <path d="M8 24C16 28 22 21 30 25C38 29 44 22 52 25C60 29 66 23 72 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="5" y1="48" x2="75" y2="48" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="grande-etiqueta">32</span>
+            </button>
           </div>
 
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">6 a 8 porciones</span>
-          </div>
-        </article>
+          <p id="grandeDescripcion" class="calc-bajada-franja">
+            Calculamos el tamaño ideal en 1, 2 o hasta 3 pisos con <strong>precio base en decoración tradicional</strong> (mínimo 48 horas de anticipación). Selecciona un tamaño para ver sus porciones y detalles.
+          </p>
 
-        <!-- 2. Queque Pequeño -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Pequeño</h2>
+          <div class="tradicional-acciones">
+            <button type="button" id="btnPedirGrande" class="btn btn-primario">
+              Pedir Queque Grande
+            </button>
           </div>
+        </div>
 
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Pequeño"
-            data-producto="Queque Pequeño"
-            data-porciones-num="10"
-            data-precio-num="₡10.500"
-            data-titulo="Queque Pequeño"
-            data-etiqueta="Decoración Tradicional · Más vendido"
-            data-porciones="10 a 12 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡10.500"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qpeq.webp"
-            data-descripcion="Receta clásica sin mejorantes ni preservantes, lista en decoración tradicional con colores predeterminados."
-          >
-            <img src="img/catalogo/qpeq.webp" alt="Queque Pequeño con decoración tradicional">
+        <!-- MITAD DERECHA (50%): Fotografía principal -->
+        <div class="franja-grande-der">
+          <div class="franja-grande-foto">
+            <img
+              id="grandeImagen"
+              src="img/catalogo/gdefault.webp"
+              alt="Queque grande artesanal con decoración tradicional"
+            >
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">10 a 12 porciones</span>
-          </div>
-        </article>
+    <!-- =========================================================
+    SECCIÓN: ESPECIALIDADES (TORTA FRÍA · CHOCOLATE · TRES LECHES)
+         ========================================================= -->
+    <section id="sec-especialidades" class="franja-esp">
+      <div class="franja-esp-contenedor">
+        <div class="franja-esp-encabezado">
+          <span class="eyebrow-seccion">Recetas Especiales de la Casa</span>
+          <h2 class="titulo-seccion">Especialidades</h2>
+          <p class="subtitulo-seccion">
+            Opciones preparadas bajo pedido con ingredientes reales. Selecciona una especialidad para ver sus detalles, porciones y realizar tu encargo.
+          </p>
+        </div>
 
-        <!-- 3. Queque Mediano -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Mediano</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Mediano"
-            data-producto="Queque Mediano"
-            data-porciones-num="12"
-            data-precio-num="₡13.000"
-            data-titulo="Queque Mediano"
-            data-etiqueta="Decoración Tradicional · Más vendido"
-            data-porciones="12 a 14 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡13.000"
-            data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
-            data-imagen="img/catalogo/qmed.webp"
-            data-descripcion="Receta clásica sin mejorantes ni preservantes, lista en decoración tradicional con colores predeterminados."
-          >
-            <img src="img/catalogo/qmed.webp" alt="Queque Mediano con decoración tradicional">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">12 a 14 porciones</span>
-          </div>
-        </article>
-
-        <!-- 4. Queque Grande -->
-        <article class="catalogo-card" data-categoria="queques">
-          <div class="catalogo-card-header">
-            <h2>Queque Grande</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Queque Grande"
-            data-producto="Queque Grande"
-            data-porciones-num="20"
-            data-precio-num="₡17.000"
-            data-titulo="Queque Grande"
-            data-etiqueta="Decoración Tradicional · Reuniones"
-            data-porciones="20 porciones"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡17.000"
-            data-tiempo="Encargar con al menos 48 horas de anticipación"
-            data-imagen="img/catalogo/qgrd.webp"
-            data-descripcion="Queque grande elaborado con harina, huevos, leche y mantequilla reales, relleno de leche condensada cocida."
-          >
-            <img src="img/catalogo/qgrd.webp" alt="Queque Grande con decoración tradicional">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">20 a 24 porciones</span>
-          </div>
-        </article>
-
-        <!-- 5. Torta Fría (12 porciones) -->
-        <article class="catalogo-card" data-categoria="tortas-frias">
-          <div class="catalogo-card-header">
-            <h2>Torta Fría</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
+        <div class="franja-esp-grid">
+          <!-- 1. Torta Fría -->
+          <article
+            class="esp-tarjeta btn-ver-detalle"
             role="button"
             tabindex="0"
             title="Ver detalles de Torta Fría"
@@ -208,30 +243,25 @@
             data-porciones-num="12"
             data-precio-num="Por definir"
             data-titulo="Torta Fría"
-            data-etiqueta="Torta Fría"
+            data-etiqueta="Refrigerada · Fresca"
             data-porciones="12 porciones"
             data-relleno="Crema y receta fría de la casa"
             data-precio="Por definir"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
             data-imagen="img/personalizados/trtfr.webp"
-            data-descripcion="Torta fría de 12 porciones, fresca y equilibrada, preparada bajo pedido."
+            data-descripcion="Torta fría de textura ligera, fresca y equilibrada en dulzor, ideal para tardes cálidas y celebraciones familiares. Preparada bajo pedido con al menos 24 a 48 horas de anticipación."
           >
-            <img src="img/personalizados/trtfr.webp" alt="Torta Fría de 12 porciones">
-          </div>
+            <div class="esp-tarjeta-media">
+              <img src="img/personalizados/trtfr.webp" alt="Torta Fría artesanal">
+            </div>
+            <div class="esp-tarjeta-pie">
+              <h3>Torta Fría</h3>
+            </div>
+          </article>
 
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">12 porciones</span>
-          </div>
-        </article>
-
-        <!-- 6 Queque de Chocolate (12 porciones) -->
-        <article class="catalogo-card" data-categoria="especiales">
-          <div class="catalogo-card-header">
-            <h2>Queque de Chocolate</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
+          <!-- 2. Queque de Chocolate -->
+          <article
+            class="esp-tarjeta btn-ver-detalle"
             role="button"
             tabindex="0"
             title="Ver detalles de Queque de Chocolate"
@@ -245,211 +275,158 @@
             data-precio="Por definir"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
             data-imagen="img/personalizados/qchoc.webp"
-            data-descripcion="Queque de chocolate de 12 porciones, con sabor profundo y textura suave horneada en casa."
+            data-descripcion="Miga húmeda y suave con intenso sabor a cacao horneada en casa, sin mejorantes ni preservantes. Perfecta para los amantes del chocolate clásico."
           >
-            <img src="img/personalizados/qchoc.webp" alt="Queque de Chocolate de 12 porciones">
-          </div>
+            <div class="esp-tarjeta-media">
+              <img src="img/personalizados/qchoc.webp" alt="Queque de Chocolate artesanal">
+            </div>
+            <div class="esp-tarjeta-pie">
+              <h3>Queque de Chocolate</h3>
+            </div>
+          </article>
 
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">12 porciones</span>
-          </div>
-        </article>
-
-        <!-- 7. Arrollado -->
-        <article class="catalogo-card" data-categoria="arrollados">
-          <div class="catalogo-card-header">
-            <h2>Arrollado</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
+          <!-- 3. Torta de Tres Leches -->
+          <article
+            class="esp-tarjeta btn-ver-detalle"
             role="button"
             tabindex="0"
-            title="Ver detalles de Arrollado"
-            data-producto="Arrollado"
-            data-porciones-num="20"
-            data-precio-num="₡17.000"
-            data-titulo="Arrollado"
-            data-etiqueta="50 cm · Merengue italiano"
-            data-porciones="20 porciones (50 cm)"
-            data-relleno="Leche condensada con cierto grado de cocción"
-            data-precio="₡17.000"
-            data-tiempo="Consultar disponibilidad o encargar con anticipación"
-            data-imagen="img/catalogo/arro.webp"
-            data-descripcion="Arrollado artesanal de 50 cm de largo para 20 porciones, cubierto con merengue italiano."
-          >
-            <img src="img/catalogo/arro.webp" alt="Arrollado artesanal con merengue italiano">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">20 porciones</span>
-          </div>
-        </article>
-
-        <!-- 8. Flan de coco -->
-        <article class="catalogo-card" data-categoria="postres">
-          <div class="catalogo-card-header">
-            <h2>Flan de coco</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Flan de coco"
-            data-producto="Flan de coco"
-            data-porciones-num="10"
-            data-precio-num="₡11.000"
-            data-titulo="Flan de coco"
-            data-etiqueta="Postre de Casa"
-            data-porciones="10 a 12 porciones"
-            data-relleno="Caramelo artesanal y coco rallado"
-            data-precio="₡11.000"
-            data-tiempo="Encargar con 24 a 48 horas de anticipación"
-            data-imagen="img/catalogo/flanc.webp"
-            data-descripcion="Flan horneado con coco natural y caramelo de la casa, sin preservantes."
-          >
-            <img src="img/catalogo/flanc.webp" alt="Flan de coco artesanal">
-          </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">10 a 12 porciones</span>
-          </div>
-        </article>
-
-        <!-- 9. Tres Leches -->
-        <article class="catalogo-card" data-categoria="postres">
-          <div class="catalogo-card-header">
-            <h2>Tres Leches</h2>
-          </div>
-
-          <div
-            class="catalogo-card-media btn-ver-detalle"
-            role="button"
-            tabindex="0"
-            title="Ver detalles de Tres Leches"
-            data-producto="Tres Leches"
+            title="Ver detalles de Torta de Tres Leches"
+            data-producto="Torta de Tres Leches"
             data-porciones-num="12"
-            data-precio-num="₡14.000"
-            data-titulo="Tres Leches"
-            data-etiqueta="Postre de Casa"
-            data-porciones="12 a 15 porciones"
+            data-precio-num="Por definir"
+            data-titulo="Torta de Tres Leches"
+            data-etiqueta="Especialidad de Casa"
+            data-porciones="12 porciones"
             data-relleno="Bañado artesanal de tres leches"
-            data-precio="₡14.000"
+            data-precio="Por definir"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
-            data-imagen="img/catalogo/tresl.webp"
-            data-descripcion="Bizcocho suave bañado en mezcla tradicional de tres leches y merengue ligero."
+            data-imagen="img/catalogo/torta-tresl.webp"
+            data-descripcion="Torta de tres leches preparada bajo pedido, con bizcocho esponjoso bañado en mezcla tradicional de tres leches y acabado especial de la casa."
           >
+            <div class="esp-tarjeta-media">
+              <img src="img/catalogo/torta-tresl.webp" alt="Torta de Tres Leches artesanal">
+            </div>
+            <div class="esp-tarjeta-pie">
+              <h3>Torta de Tres Leches</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+    SECCIÓN: POSTRES DE LA CASA (ZIG-ZAG EDITORIAL)
+         ========================================================= -->
+    <section class="contenedor catalogo-vitrina" aria-label="Lista de productos del catálogo">
+      <div class="franja-postres-encabezado">
+        <span class="eyebrow-seccion">Horneado Fresco Bajo Pedido</span>
+        <h2 class="titulo-seccion">Postres de la Casa</h2>
+        <p class="subtitulo-seccion">
+          Recetas tradicionales preparadas con ingredientes reales, ideales para compartir en familia o llevar a cualquier reunión.
+        </p>
+      </div>
+
+      <div class="postres-lista">
+        <!-- 1. Tres Leches -->
+        <article class="postre-fila">
+          <div class="postre-media">
             <img src="img/catalogo/tresl.webp" alt="Postre Tres Leches artesanal">
           </div>
-
-          <div class="catalogo-card-footer">
-            <span class="catalogo-porciones">12 a 15 porciones</span>
+          <div class="postre-info">
+            <div class="postre-encabezado">
+              <h3>Tres Leches</h3>
+              <p class="postre-precio">₡14.000</p>
+            </div>
+            <div class="postre-detalle">
+              <p class="postre-porciones"><strong>Porciones:</strong> 12 a 15 porciones</p>
+              <p class="postre-descripcion">
+                Bizcocho esponjoso bañado en nuestra mezcla tradicional de tres leches y coronado con un acabado suave. Se prepara fresco bajo encargo. Relleno: Bañado artesanal de tres leches.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secundario postre-btn-ordenar"
+              onclick="seleccionarProducto('Tres Leches', '12 a 15 porciones', '₡14.000')"
+            >
+              Ordenar
+            </button>
           </div>
         </article>
 
-      </div>
-    </section>
-
-   <!-- =========================================================
-    SECCIÓN 3: CALCULADORA DE PORCIONES Y PISOS + NOTAS DE RETIRO
-         ========================================================= -->
-    <section id="calculadora-tamano" class="catalogo-notas-banda" aria-label="Calculadora de tamaño de queque y retiro">
-      <div class="calc-contenedor">
-        <div class="calc-encabezado">
-          <span class="catalogo-nota-eyebrow">Tamaños Grandes y Varios Pisos</span>
-          <h2>¿Celebración grande? Dinos cuántas porciones necesitas</h2>
-          <p>
-            Calculamos el tamaño ideal en 1, 2 o hasta 3 pisos con <strong>precio base en decoración tradicional</strong> (mínimo 48 horas de anticipación).
-          </p>
-        </div>
-
-        <div class="calc-controles">
-          <div class="calc-input-wrap">
-            <label for="calc-porciones-cat">Cantidad aproximada de porciones</label>
-            <input type="number" id="calc-porciones-cat" min="1" max="500" inputmode="numeric" placeholder="Ej. 35, 50, 80">
+        <!-- 2. Flan de coco -->
+        <article class="postre-fila postre-fila-invertida">
+          <div class="postre-media">
+            <img src="img/catalogo/flanc.webp" alt="Flan de coco artesanal">
           </div>
-
-          <label class="calc-check">
-            <input type="checkbox" id="calc-pisos-cat">
-            Lo quiero en varios pisos
-          </label>
-        </div>
-
-        <div id="calc-resultado-cat" class="calc-resultado oculto" aria-live="polite"></div>
-
-        <details id="calc-manual-wrap-cat" class="calc-manual oculto">
-          <summary>Ajustar pisos manualmente</summary>
-          <div class="calc-manual-grid">
-            <div class="campo-grupo">
-              <label for="calc-piso1-cat">Piso 1 (Base)</label>
-              <select id="calc-piso1-cat"></select>
+          <div class="postre-info">
+            <div class="postre-encabezado">
+              <h3>Flan de coco</h3>
+              <p class="postre-precio">₡11.000</p>
             </div>
-            <div class="campo-grupo">
-              <label for="calc-piso2-cat">Piso 2 (Menor a la base)</label>
-              <select id="calc-piso2-cat"></select>
+            <div class="postre-detalle">
+              <p class="postre-porciones"><strong>Porciones:</strong> 10 a 12 porciones</p>
+              <p class="postre-descripcion">
+                Flan horneado con coco natural rallado y caramelo artesanal de la casa, de textura firme y cremosa, sin preservantes. Relleno: Caramelo artesanal y coco rallado.
+              </p>
             </div>
-            <div class="campo-grupo">
-              <label for="calc-piso3-cat">Piso 3 (Opcional, menor al piso 2)</label>
-              <select id="calc-piso3-cat"></select>
+            <button
+              type="button"
+              class="btn btn-secundario postre-btn-ordenar"
+              onclick="seleccionarProducto('Flan de coco', '10 a 12 porciones', '₡11.000')"
+            >
+              Ordenar
+            </button>
+          </div>
+        </article>
+
+        <!-- 3. Arrollado -->
+        <article class="postre-fila">
+          <div class="postre-media">
+            <img src="img/catalogo/arro.webp" alt="Arrollado artesanal con merengue italiano">
+          </div>
+          <div class="postre-info">
+            <div class="postre-encabezado">
+              <h3>Arrollado</h3>
+              <p class="postre-precio">₡17.000</p>
             </div>
+            <div class="postre-detalle">
+              <p class="postre-porciones"><strong>Porciones:</strong> 20 porciones (50 cm)</p>
+              <p class="postre-descripcion">
+                Arrollado artesanal de 50 cm de largo, relleno de leche condensada cocinada a punto y cubierto con merengue italiano.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-secundario postre-btn-ordenar"
+              onclick="seleccionarProducto('Arrollado', '20 porciones (50 cm)', '₡17.000')"
+            >
+              Ordenar
+            </button>
           </div>
-        </details>
-
-        <div class="catalogo-notas-grid catalogo-notas-grid-2">
-          <div class="catalogo-nota-item">
-            <span class="catalogo-nota-eyebrow">Horneado Fresco</span>
-            <h3>Encargos y Postres</h3>
-            <p>
-              Los arrollados, tres leches y postres de casa se preparan frescos bajo pedido con al menos <strong>24 a 48 horas</strong> de anticipación.
-            </p>
-          </div>
-
-          <div class="catalogo-nota-item">
-            <span class="catalogo-nota-eyebrow">Desamparados, San José</span>
-            <h3>Reserva y Retiro</h3>
-            <p>
-              Todo encargo se confirma con adelanto vía <strong>SINPE Móvil</strong> y se retira recién decorado en nuestro local.
-            </p>
-          </div>
-        </div>
+        </article>
       </div>
     </section>
 
     <!-- =========================================================
-    SECCIÓN 4: PUENTE HACIA QUEQUES PERSONALIZADOS
-         ========================================================= -->
-    <section class="contenedor catalogo-personalizados-puente">
-      <div class="catalogo-puente-caja">
-        <span class="eyebrow-seccion">Diseños a la Medida • 48 h de Anticipación</span>
-        <h2 class="titulo-seccion">¿Buscas un Diseño Personalizado?</h2>
-        <p class="subtitulo-seccion">
-          Si deseas una temática especial, impresión en hoja de arroz, números de chocolate, confitillo o una combinación de colores específica, preparamos tu queque sobre cualquiera de nuestros tamaños base.
-        </p>
-       <a href="personalizados.html" class="btn btn-secundario">Explorar Queques Personalizados</a>
-      </div>
-    </section>
-
-    <!-- =========================================================
-    SECCIÓN 5: LLAMADO FINAL A ORDENAR / CONTACTO RÁPIDO
+    SECCIÓN 6: CIERRE DE CATÁLOGO
          ========================================================= -->
     <section class="catalogo-cierre-banda">
       <div class="catalogo-cierre-inner">
-        <span class="eyebrow-seccion">Listos para Hornear</span>
+        <span class="eyebrow-seccion">Desde 1980 · Horneado Bajo Pedido</span>
         <h2>¿Ya elegiste qué llevar?</h2>
         <p>
-          Selecciona cualquier imagen del catálogo para ver porciones, precio e ingredientes, pasa directo al formulario de pedidos o escríbenos para confirmar disponibilidad.
+          Elaboramos cada preparación con ingredientes reales y sin preservantes. Haz clic en cualquier especialidad para ver sus detalles, pasa directo al formulario de pedidos o consulta nuestras opciones personalizadas.
         </p>
         <div class="catalogo-cierre-acciones">
-          <a href="pedidos.html" class="btn btn-primario">Iniciar mi Pedido</a>
+          <a href="personalizados.html" class="btn btn-primario">Ver Opciones Personalizadas</a>
           <a
-             href="https://wa.me/50684267372?text=Hola%20Pasteler%C3%ADa%20Las%20Esmeraldas%2C%20quisiera%20consultar%20disponibilidad%20del%20cat%C3%A1logo."
-             target="_blank"
-             rel="noopener noreferrer"
-             class="btn btn-secundario"
+            href="https://wa.me/50684267372?text=Hola%20Pasteler%C3%ADa%20Las%20Esmeraldas%2C%20quisiera%20consultar%20disponibilidad%20del%20cat%C3%A1logo."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primario"
           >
-           Consultar por WhatsApp
-         </a>
+            Consultar por WhatsApp
+          </a>
         </div>
         <span class="catalogo-cierre-nota">Retiro en Desamparados · Confirmación con adelanto por SINPE Móvil</span>
       </div>
@@ -479,10 +456,11 @@
     </div>
   </div>
 
-  <!-- 6. Pie de Página y Contacto -->
+  <!-- =========================================================
+  SECCIÓN 8: FOOTER
+       ========================================================= -->
   <footer id="contacto" class="footer-editorial">
     <div class="footer-grid">
-      <!-- Columna 1: Identidad -->
       <div class="footer-col footer-marca">
         <h3>Pastelería Las Esmeraldas</h3>
         <span class="footer-sub">Queques Especiales • Desde 1980</span>
@@ -491,7 +469,6 @@
         </p>
       </div>
 
-      <!-- Columna 2: Navegación -->
       <nav class="footer-col footer-nav" aria-label="Enlaces del pie de página">
         <h4>Explorar</h4>
         <ul>
@@ -502,13 +479,11 @@
         </ul>
       </nav>
 
-      <!-- Columna 3: Redes Sociales -->
       <div class="footer-col footer-social">
         <h4>Síguenos y Contáctanos</h4>
         <p>Descubre nuestras creaciones y novedades en redes sociales</p>
 
         <div class="footer-social-links">
-          <!-- Facebook -->
           <a
             href="https://www.facebook.com/"
             target="_blank"
@@ -522,7 +497,6 @@
             </svg>
           </a>
 
-          <!-- Instagram -->
           <a
             href="https://www.instagram.com/"
             target="_blank"
@@ -536,7 +510,6 @@
             </svg>
           </a>
 
-          <!-- WhatsApp -->
           <a
             href="https://wa.me/50684267372?text=Hola%20Pasteler%C3%ADa%20Las%20Esmeraldas%2C%20me%20gustar%C3%ADa%20consultar%20por%20un%20pedido."
             target="_blank"
@@ -550,7 +523,6 @@
             </svg>
           </a>
 
-          <!-- TikTok -->
           <a
             href="https://www.tiktok.com/"
             target="_blank"
