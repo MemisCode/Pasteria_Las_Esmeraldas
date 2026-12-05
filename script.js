@@ -575,16 +575,6 @@ if (formularioPedidoEl) {
   formularioPedidoEl.addEventListener("submit", async function (e) {
     e.preventDefault();
 
-    actualizarMinimoFecha();
-    if (inputFechaEl && inputFechaEl.min && inputFechaEl.value < inputFechaEl.min) {
-      const msg = requiere48Horas()
-        ? "Este queque requiere al menos 48 horas de anticipación. Por favor elige una fecha y hora posterior."
-        : "Por favor selecciona una fecha y hora futura para la entrega.";
-      alert(msg);
-      inputFechaEl.focus();
-      return;
-    }
-
     const btn = document.getElementById("btnEnviar");
     if (btn) {
       btn.innerText = "Registrando pedido...";
