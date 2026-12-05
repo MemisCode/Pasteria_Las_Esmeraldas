@@ -353,6 +353,11 @@ h1, h2, h3, .precio {
   gap: 0.35rem;
 }
 
+.slide-portada-logo .hero-logo-central {
+  transform: scale(0.8);
+  transform-origin: center center;
+}
+
 .hero-logo-central .logo-pre {
   font-family: "Raleway", sans-serif;
   font-size: clamp(1rem, 1.55vw, 1.25rem);
@@ -474,6 +479,12 @@ h1, h2, h3, .precio {
 .hero-dot.activa {
   width: 42px;
   background-color: var(--dorado-trigo);
+}
+
+@media (max-width: 720px) {
+  .slide-portada-logo .hero-logo-central {
+    transform: scale(0.72);
+  }
 }
 
 /* =========================================================
@@ -2807,9 +2818,6 @@ main {
 /* =========================================================
 9. PÁGINA PEDIDOS
    ========================================================= */
-.oculto {
-  display: none !important;
-}
 
 .pedidos-layout {
   display: grid;
