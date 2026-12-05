@@ -1443,3 +1443,467 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("resize", actualizarAlturaFranja);
   actualizarAlturaFranja();
 })();
+
+// Abrir modal de detalles al hacer clic en cualquier tarjeta de Personalizados
+(function () {
+  const tarjetasPers = document.querySelectorAll(".pers-esp-tarjeta[data-estilo], .pers-unico-card");
+  const modal = document.getElementById("modal-detalle");
+  if (!tarjetasPers.length || !modal) return;
+
+  const cerrarBtn = document.getElementById("modal-cerrar");
+  const ordenarBtn = document.getElementById("btn-modal-ordenar");
+  const mediaEl = document.getElementById("modal-media");
+  const tituloEl = document.getElementById("modal-titulo");
+  const precioEl = document.getElementById("modal-precio");
+  const porcionesEl = document.getElementById("modal-porciones");
+  const descEl = document.getElementById("modal-descripcion");
+
+  let estiloActual = "";
+
+  function abrirModalPersonalizado(tarjeta) {
+    const img = tarjeta.querySelector("img");
+    const h3 = tarjeta.querySelector("h3");
+    const etiqueta = tarjeta.querySelector(".card-etiqueta");
+
+    const titulo = h3 ? h3.textContent.trim() : "Queque Personalizado";
+    const tecnica = etiqueta ? etiqueta.textContent.trim() : "";
+    estiloActual = tarjeta.dataset.estilo || `Queque Personalizado (${titulo})`;
+
+    const descripcion =
+      tarjeta.dataset.descripcion ||
+      `Diseño personalizado (${tecnica ? tecnica.toLowerCase() : titulo.toLowerCase()}) sobre nuestras bases tradicionales con lustre de mantequilla artesanal. Preparado bajo pedido con al menos 48 horas de anticipación. En el siguiente paso podrás elegir el tamaño, porciones y relleno.`;
+
+    if (tituloEl) tituloEl.textContent = titulo;
+    if (precioEl) precioEl.textContent = "A cotizar según tamaño";
+    if (porcionesEl) porcionesEl.textContent = "A elegir en pedidos (desde 12 porciones)";
+    if (descEl) descEl.textContent = descripcion;
+
+    if (mediaEl) {
+      if (img && img.getAttribute("src")) {
+        mediaEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="${img.alt || titulo}">`;
+      } else {
+        mediaEl.innerHTML = `<span>${titulo}</span>`;
+      }
+    }
+
+    modal.classList.add("activo");
+    modal.setAttribute("aria-hidden", "false");
+    if (cerrarBtn) cerrarBtn.focus();
+  }
+
+  tarjetasPers.forEach((tarjeta) => {
+    tarjeta.addEventListener("click", () => abrirModalPersonalizado(tarjeta));
+    tarjeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirModalPersonalizado(tarjeta);
+      }
+    });
+  });
+
+  if (ordenarBtn) {
+    ordenarBtn.addEventListener("click", () => {
+      if (!estiloActual) return;
+      modal.classList.remove("activo");
+      modal.setAttribute("aria-hidden", "true");
+      seleccionarProducto(estiloActual, "Por definir", "");
+    });
+  }
+})();
+
+// Abrir modal de detalles al hacer clic en cualquier tarjeta de Personalizados
+(function () {
+  const tarjetasPers = document.querySelectorAll(".pers-esp-tarjeta[data-estilo], .pers-unico-card[data-estilo]");
+  const modal = document.getElementById("modal-detalle");
+  if (!tarjetasPers.length || !modal) return;
+
+  const cerrarBtn = document.getElementById("modal-cerrar");
+  const ordenarBtn = document.getElementById("btn-modal-ordenar");
+  const mediaEl = document.getElementById("modal-media");
+  const tituloEl = document.getElementById("modal-titulo");
+  const precioEl = document.getElementById("modal-precio");
+  const porcionesEl = document.getElementById("modal-porciones");
+  const descEl = document.getElementById("modal-descripcion");
+
+  let estiloActual = "";
+
+  function abrirModalPersonalizado(tarjeta) {
+    const img = tarjeta.querySelector("img");
+    const h3 = tarjeta.querySelector("h3");
+    const etiqueta = tarjeta.querySelector(".card-etiqueta");
+
+    const titulo = h3 ? h3.textContent.trim() : "Queque Personalizado";
+    const tecnica = etiqueta ? etiqueta.textContent.trim() : "";
+    estiloActual = tarjeta.dataset.estilo || `Queque Personalizado (${titulo})`;
+
+    const descripcion =
+      tarjeta.dataset.descripcion ||
+      `Diseño personalizado (${tecnica ? tecnica.toLowerCase() : titulo.toLowerCase()}) sobre nuestras bases tradicionales con lustre de mantequilla artesanal. Preparado bajo pedido con al menos 48 horas de anticipación. En el siguiente paso podrás elegir el tamaño, porciones y relleno.`;
+
+    if (tituloEl) tituloEl.textContent = titulo;
+    if (precioEl) precioEl.textContent = "A cotizar según tamaño";
+    if (porcionesEl) porcionesEl.textContent = "A elegir en pedidos (desde 12 porciones)";
+    if (descEl) descEl.textContent = descripcion;
+
+    if (mediaEl) {
+      if (img && img.getAttribute("src")) {
+        mediaEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="${img.alt || titulo}">`;
+      } else {
+        mediaEl.innerHTML = `<span>${titulo}</span>`;
+      }
+    }
+
+    modal.classList.add("activo");
+    modal.setAttribute("aria-hidden", "false");
+    if (cerrarBtn) cerrarBtn.focus();
+  }
+
+  tarjetasPers.forEach((tarjeta) => {
+    tarjeta.addEventListener("click", () => abrirModalPersonalizado(tarjeta));
+    tarjeta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirModalPersonalizado(tarjeta);
+      }
+    });
+  });
+
+  if (ordenarBtn) {
+    ordenarBtn.addEventListener("click", () => {
+      if (!estiloActual) return;
+      modal.classList.remove("activo");
+      modal.setAttribute("aria-hidden", "true");
+      seleccionarProducto(estiloActual, "Por definir", "");
+    });
+  }
+})();
+
+// Flujo progresivo de pasos en pedidos.html (01 -> 02 -> 03)
+(function () {
+  const selectProducto = document.getElementById("producto");
+  const pasoDatos = document.getElementById("paso-datos");
+  const btnContinuar = document.getElementById("btn-continuar-paso3");
+  const radiosDecoracion = document.querySelectorAll('input[name="tipo_decoracion"]');
+  const formulario = document.getElementById("formularioPedido");
+  if (!selectProducto || !pasoDatos) return;
+
+  function actualizarFlujoPasos() {
+    const valor = (selectProducto.value || "").toLowerCase();
+
+    // 1. Si no ha elegido nada, todo oculto (incluido el botón)
+    if (!valor) {
+      pasoDatos.classList.add("oculto");
+      if (btnContinuar) btnContinuar.classList.add("oculto");
+      return;
+    }
+
+    const esQueque = valor.includes("queque");
+    const decoSeleccionada = document.querySelector('input[name="tipo_decoracion"]:checked')?.value;
+    const esPersonalizado = valor.includes("personalizado") || decoSeleccionada === "Personalizado";
+
+    // 2. Si es Personalizado o no es queque: flujo normal sin botón
+    if (!esQueque || esPersonalizado) {
+      pasoDatos.classList.remove("oculto");
+      if (btnContinuar) btnContinuar.classList.add("oculto");
+      return;
+    }
+
+    // 3. Si es queque Tradicional: mostrar botón hasta que el cliente continúe
+    if (pasoDatos.classList.contains("oculto") && btnContinuar) {
+      btnContinuar.classList.remove("oculto");
+    }
+  }
+
+  selectProducto.addEventListener("change", () => {
+    // Al cambiar a un queque tradicional, reinicia el paso 3 para que aparezca el botón
+    const valor = (selectProducto.value || "").toLowerCase();
+    if (valor.includes("queque") && !valor.includes("personalizado")) {
+      pasoDatos.classList.add("oculto");
+    }
+    actualizarFlujoPasos();
+  });
+
+  radiosDecoracion.forEach((radio) => {
+    radio.addEventListener("change", actualizarFlujoPasos);
+  });
+
+  if (btnContinuar) {
+    btnContinuar.addEventListener("click", () => {
+      pasoDatos.classList.remove("oculto");
+      btnContinuar.classList.add("oculto");
+      pasoDatos.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
+  if (formulario) {
+    formulario.addEventListener("reset", () => {
+      setTimeout(actualizarFlujoPasos, 0);
+    });
+  }
+
+// Ejecuta al cargar por si el cliente viene preseleccionado desde Catálogo o Personalizados
+  actualizarFlujoPasos();
+})();
+
+// Resumen vivo en tiempo real (columna lateral de pedidos.html)
+(function () {
+  const form = document.getElementById("formularioPedido");
+  const ddDeco = document.getElementById("resumen-decoracion");
+  const ddRelleno = document.getElementById("resumen-relleno");
+  const ddColor = document.getElementById("resumen-color");
+  const ddTecnicas = document.getElementById("resumen-tecnicas");
+  const ddFecha = document.getElementById("resumen-fecha");
+
+  if (!form || !ddDeco || !ddRelleno || !ddColor || !ddTecnicas || !ddFecha) return;
+
+  const selectProducto = document.getElementById("producto");
+  const selectRelleno = document.getElementById("relleno");
+  const inputColor = document.getElementById("color_seleccionado");
+  const inputColorOtro = document.getElementById("color_otro");
+  const inputFecha = document.getElementById("fecha");
+  const botonesColor = document.querySelectorAll(".color-btn");
+
+  function formatearFechaResumen(valor) {
+    if (!valor) return "Por definir";
+    const fecha = new Date(valor);
+    if (Number.isNaN(fecha.getTime())) return valor.replace("T", " ");
+    return fecha.toLocaleString("es-CR", {
+      day: "2-digit",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true
+    });
+  }
+
+  function actualizarResumenVivo() {
+    const productoVal = (selectProducto?.value || "").toLowerCase();
+    const esQueque = !productoVal || productoVal.includes("queque");
+
+    // 1. Decoración
+    const deco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value || "Tradicional";
+    ddDeco.textContent = esQueque ? deco : "No aplica";
+
+    // 2. Relleno
+    if (!esQueque) {
+      ddRelleno.textContent = "Receta de la casa";
+    } else if (deco === "Personalizado" && selectRelleno) {
+      ddRelleno.textContent = selectRelleno.value || "Leche condensada";
+    } else {
+      ddRelleno.textContent = "Leche condensada";
+    }
+
+    // 3. Color
+    if (!esQueque) {
+      ddColor.textContent = "No aplica";
+    } else {
+      const colorBase = inputColor?.value || "";
+      if (colorBase === "Otro") {
+        const personalizado = inputColorOtro?.value.trim();
+        ddColor.textContent = personalizado || "Personalizado (por escribir)";
+      } else {
+        ddColor.textContent = colorBase || "Sin seleccionar";
+      }
+    }
+
+    // 4. Técnicas
+    if (!esQueque || deco !== "Personalizado") {
+      ddTecnicas.textContent = "Ninguna";
+    } else {
+      const marcadas = Array.from(document.querySelectorAll('input[name="extras_queque"]:checked'))
+        .map((cb) => cb.value);
+      ddTecnicas.textContent = marcadas.length ? marcadas.join(", ") : "Ninguna";
+    }
+
+    // 5. Fecha y hora de retiro
+    ddFecha.textContent = formatearFechaResumen(inputFecha?.value || "");
+  }
+
+  form.addEventListener("change", actualizarResumenVivo);
+  form.addEventListener("input", actualizarResumenVivo);
+
+  botonesColor.forEach((btn) => {
+    btn.addEventListener("click", () => setTimeout(actualizarResumenVivo, 0));
+  });
+
+  form.addEventListener("reset", () => setTimeout(actualizarResumenVivo, 0));
+
+  // Sincronización inicial al cargar la página
+  actualizarResumenVivo();
+})();
+// Atajos rápidos de porciones en pedidos.html
+(function () {
+  const botonesAtajo = document.querySelectorAll(".calc-atajo-btn");
+  const inputPorc = document.getElementById("calc-porciones-ped");
+  const checkPisos = document.getElementById("calc-pisos-ped");
+  if (!botonesAtajo.length || !inputPorc) return;
+
+  botonesAtajo.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      botonesAtajo.forEach((b) => b.classList.remove("activo"));
+      btn.classList.add("activo");
+
+      inputPorc.value = btn.dataset.porciones || "";
+      if (checkPisos) {
+        checkPisos.checked = btn.dataset.pisos === "true";
+        checkPisos.dispatchEvent(new Event("change"));
+      }
+      inputPorc.dispatchEvent(new Event("input"));
+    });
+  });
+
+  // Quita el resaltado si el usuario escribe manualmente otro número
+  inputPorc.addEventListener("input", () => {
+    botonesAtajo.forEach((b) => {
+      const coincidePorc = b.dataset.porciones === inputPorc.value;
+      const coincidePisos = (b.dataset.pisos === "true") === Boolean(checkPisos?.checked);
+      b.classList.toggle("activo", coincidePorc && coincidePisos);
+    });
+  });
+})();
+
+// Selector de fecha + rango horario en pedidos.html
+(function () {
+  const inputDia = document.getElementById("fecha-dia");
+  const selectHora = document.getElementById("fecha-hora");
+  const inputFechaOculto = document.getElementById("fecha");
+  const selectProducto = document.getElementById("producto");
+  const avisoFecha = document.getElementById("aviso-fecha");
+  const ddFecha = document.getElementById("resumen-fecha");
+  if (!inputDia || !selectHora || !inputFechaOculto) return;
+
+  function calcularFechaMinima() {
+    const prod = (selectProducto?.value || "").toLowerCase();
+    const deco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value;
+    const requiere48h =
+      prod.includes("grande") ||
+      prod.includes("mayor") ||
+      prod.includes("personalizado") ||
+      deco === "Personalizado";
+
+    const hoy = new Date();
+    hoy.setDate(hoy.getDate() + (requiere48h ? 2 : 1));
+    const minStr = hoy.toISOString().split("T")[0];
+    inputDia.min = minStr;
+
+    if (avisoFecha) {
+      avisoFecha.classList.toggle("oculto", !requiere48h);
+    }
+  }
+
+  function sincronizarFechaRetiro() {
+    const dia = inputDia.value;
+    const hora = selectHora.value;
+
+    if (!dia) {
+      inputFechaOculto.value = "";
+      if (ddFecha) ddFecha.textContent = "Por definir";
+      return;
+    }
+
+    const [anio, mes, d] = dia.split("-");
+    const fechaFormateada = `${d}/${mes}/${anio}`;
+    const textoFinal = hora ? `${fechaFormateada} · ${hora}` : fechaFormateada;
+
+    inputFechaOculto.value = textoFinal;
+    if (ddFecha) ddFecha.textContent = textoFinal;
+  }
+
+  inputDia.addEventListener("change", sincronizarFechaRetiro);
+  selectHora.addEventListener("change", sincronizarFechaRetiro);
+  selectProducto?.addEventListener("change", calcularFechaMinima);
+  document.querySelectorAll('input[name="tipo_decoracion"]').forEach((r) => {
+    r.addEventListener("change", calcularFechaMinima);
+  });
+
+  calcularFechaMinima();
+})();
+
+// Validación en pantalla sin alert() en pedidos.html
+(function () {
+  const form = document.getElementById("formularioPedido");
+  const aviso = document.getElementById("pedido-error-aviso");
+  if (!form || !aviso) return;
+
+  function limpiarErrores() {
+    aviso.textContent = "";
+    aviso.classList.add("oculto");
+    form.querySelectorAll(".campo-invalido").forEach((el) => {
+      el.classList.remove("campo-invalido");
+    });
+  }
+
+  function mostrarError(mensaje, campo) {
+    aviso.textContent = mensaje;
+    aviso.classList.remove("oculto");
+    if (campo) {
+      campo.classList.add("campo-invalido");
+      campo.scrollIntoView({ behavior: "smooth", block: "center" });
+      campo.focus({ preventScroll: true });
+    }
+  }
+
+  // Limpia el borde rojo apenas el usuario corrige el campo
+  form.addEventListener("input", (e) => {
+    if (e.target.classList.contains("campo-invalido")) {
+      e.target.classList.remove("campo-invalido");
+    }
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target.classList.contains("campo-invalido")) {
+      e.target.classList.remove("campo-invalido");
+    }
+  });
+
+  // Se ejecuta en fase de captura antes del envío normal
+  form.addEventListener(
+    "submit",
+    (e) => {
+      limpiarErrores();
+
+      const producto = document.getElementById("producto");
+      const nombre = document.getElementById("nombre");
+      const telefono = document.getElementById("telefono");
+      const fechaDia = document.getElementById("fecha-dia");
+      const fechaHora = document.getElementById("fecha-hora");
+
+      if (!producto?.value) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("Por favor elige un producto o tamaño de queque.", producto);
+      }
+
+      if (!nombre?.value.trim() || nombre.value.trim().length < 2) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("Por favor escribe tu nombre completo.", nombre);
+      }
+
+      const soloDigitos = (telefono?.value || "").replace(/\D/g, "");
+      if (soloDigitos.length < 8) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("Ingresa un número de WhatsApp válido (mínimo 8 dígitos).", telefono);
+      }
+
+      if (!fechaDia?.value) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("Selecciona la fecha en la que retirarás tu pedido.", fechaDia);
+      }
+
+      if (fechaDia.min && fechaDia.value < fechaDia.min) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("La fecha elegida no cumple con el tiempo mínimo de anticipación.", fechaDia);
+      }
+
+      if (!fechaHora?.value) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        return mostrarError("Elige un rango horario aproximado para el retiro.", fechaHora);
+      }
+    },
+    true
+  );
+})();

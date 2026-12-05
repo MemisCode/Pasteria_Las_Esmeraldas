@@ -2680,6 +2680,7 @@ main {
 }
 
 /* Contenido interno tipo ficha (sin modal) */
+
 .postre-encabezado {
   width: 100%;
   border-bottom: 2px solid var(--dorado-texto);
@@ -2847,7 +2848,7 @@ main {
 
 .campo-grupo input[type="text"],
 .campo-grupo input[type="tel"],
-.campo-grupo input[type="datetime-local"],
+.campo-grupo input[type="date"],
 .campo-grupo select,
 .campo-grupo textarea {
   width: 100%;
@@ -3028,23 +3029,6 @@ main {
   margin: 0;
 }
 
-.pedidos-info-lateral {
-  background-color: var(--bg-secundario);
-  border: 1px solid var(--borde-fino);
-  border-radius: 8px;
-  padding: 1.65rem 1.5rem;
-}
-
-.pedidos-info-lateral h3 {
-  font-size: 1.55rem;
-  color: var(--esmeralda);
-  margin-bottom: 1rem;
-}
-
-.pedidos-info-lateral .pers-lista-tecnicas {
-  margin-bottom: 1.5rem;
-}
-
 @media (max-width: 900px) {
   .pedidos-layout {
     grid-template-columns: 1fr;
@@ -3064,11 +3048,182 @@ main {
   }
 }
 
-@media (max-width: 520px) {
-  .pedidos-form-caja,
-  .pedidos-info-lateral {
-    padding: 1.4rem 1.15rem;
+.pedido-paso-acciones {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pedido-bloque:not(.oculto) {
+  animation: aparecerPaso 0.35s ease;
+}
+
+@keyframes aparecerPaso {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Línea de 3 pasos en el hero de Pedidos */
+.pedidos-pasos-linea {
+  list-style: none;
+  margin: 1.5rem auto 0 auto;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  max-width: 920px;
+}
+
+.pedido-paso-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-align: left;
+}
+
+.pedido-paso-icono {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(27, 77, 62, 0.25);
+  background-color: rgba(255, 255, 255, 0.55);
+  color: var(--esmeralda);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pedido-paso-icono svg {
+  width: 26px;
+  height: 26px;
+}
+
+.pedido-paso-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.pedido-paso-texto strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--esmeralda);
+}
+
+.pedido-paso-texto span {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.pedido-paso-sep {
+  color: var(--dorado-texto);
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+.pedidos-hero .catalogo-hero-centro {
+  max-width: 960px;
+  width: 100%;
+}
+
+@media (min-width: 721px) {
+  .pedidos-pasos-linea {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .pedidos-pasos-linea {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 300px;
+    gap: 0.85rem;
+  }
+
+  .pedido-paso-sep {
+    display: none;
+  }
+}
+
+/* Atajos rápidos de porciones */
+.calc-atajos {
+  margin-bottom: 1rem;
+}
+
+.calc-atajos-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  margin-bottom: 0.45rem;
+}
+
+.calc-atajos-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.calc-atajo-btn {
+  padding: 0.42rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--esmeralda);
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-fino);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.calc-atajo-btn:hover {
+  border-color: var(--dorado-trigo);
+  background-color: rgba(216, 204, 184, 0.25);
+}
+
+.calc-atajo-btn.activo {
+  background-color: var(--esmeralda);
+  border-color: var(--esmeralda);
+  color: var(--bg-crema, #faf6f0);
+}
+
+.calc-check-debajo {
+  margin-top: 0.85rem;
+  margin-bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--texto-oscuro);
+  cursor: pointer;
+}
+
+/* Validación en pantalla (sin alert) */
+.pedido-error-aviso {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #8c2d19;
+  background-color: #fdf2f0;
+  border: 1px solid #e6b3a8;
+  border-left: 4px solid #b83b24;
+  border-radius: 5px;
+}
+
+.campo-grupo .campo-invalido {
+  border-color: #b83b24 !important;
+  box-shadow: 0 0 0 3px rgba(184, 59, 36, 0.12) !important;
 }
 
 /* =========================================================
@@ -3702,10 +3857,24 @@ main:has(.franja-lateral-pers) {
   padding-bottom: 4rem;
 }
 
+#sec-infantiles,
+#sec-unicos,
+#sec-eventos,
+#sec-proceso {
+  scroll-margin-top: 160px;
+}
+
 .pers-bloque-encabezado {
   max-width: 760px;
   margin: 0 auto 2.5rem auto;
   text-align: center;
+}
+
+.personalizados-page .titulo-seccion,
+main:has(.franja-lateral-pers) .titulo-seccion {
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
 }
 
 .pers-bloque-encabezado .subtitulo-seccion {
@@ -3750,12 +3919,14 @@ main:has(.franja-lateral-pers) {
   .pers-hero-superior {
     display: grid;
     grid-template-columns: 62% 38%;
-    align-items: center;
-    padding: 0 0 0.75rem 2rem;
+    align-items: stretch; /* Permite que la foto arranque al ras del borde superior */
+    padding: 0 0 0.75rem 0;
   }
 
   .pers-hero-media {
-    width: 100%;
+    align-self: start;
+    width: auto;
+    margin-left: 2rem;
     max-height: 340px;
     overflow: hidden;
     background-color: var(--bg-secundario);
@@ -3819,6 +3990,16 @@ main:has(.franja-lateral-pers) {
     background-color: transparent;
   }
 
+  main:has(.franja-lateral-pers) > section.pers-hero {
+  z-index: 20;
+}
+
+.pers-hero .catalogo-navegacion-wrap.fijada-bajo-logo {
+  background-color: var(--bg-principal, #faf6f0);
+  border-bottom: 1px solid var(--borde-fino);
+  z-index: 90;
+}
+
   .pers-hero .catalogo-navegacion-wrap:not(.fijada-bajo-logo) .catalogo-filtros {
     justify-content: center;
     max-width: none;
@@ -3826,8 +4007,7 @@ main:has(.franja-lateral-pers) {
   }
 
   /* Sección Impresiones y Toppers: texto + A4 a la izquierda, tarjetas a la derecha */
-
- #sec-infantiles.contenedor {
+  #sec-infantiles.contenedor {
     max-width: none;
     width: 100%;
     padding-left: 2rem;
@@ -3893,26 +4073,53 @@ main:has(.franja-lateral-pers) {
   align-items: stretch;
 }
 
-/* Ajuste de separación entre Impresiones y Eventos Especiales */
-
 #sec-infantiles.pers-bloque {
   padding-bottom: 2rem;
 }
-#sec-eventos .contenedor {
-  max-width: 1240px;
-}
 
 #sec-eventos.pers-eventos-esp {
+  position: relative;
+  overflow: hidden;
   padding-top: 2.25rem;
-  padding-bottom: 2.25rem;
+  padding-bottom: 2.5rem;
 }
 
-#sec-unicos.pers-bloque {
-  padding-top: 2.25rem;
+#sec-eventos > .contenedor {
+  max-width: 1240px;
+  position: relative;
+  z-index: 1;
 }
 
 #sec-eventos .pers-bloque-encabezado {
   margin-bottom: 2rem;
+}
+
+.pers-eventos-divisor {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 1rem auto 0 auto;
+  background-color: var(--dorado-trigo);
+  opacity: 0.7;
+}
+
+.pers-eventos-banda-baja {
+  display: none;
+}
+
+@media (min-width: 900px) {
+
+  .pers-eventos-banda-baja {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5rem;
+    height: 16rem;
+    background-color: rgba(216, 204, 184, 0.45);
+    z-index: 0;
+    pointer-events: none;
+  }
 }
 
 .pers-esp-tarjeta {
@@ -3985,6 +4192,19 @@ main:has(.franja-lateral-pers) {
 
 .pers-esp-tarjeta:hover .pers-esp-pie h3 {
   color: var(--dorado-texto);
+}
+
+.pers-eventos-esp .pers-esp-tarjeta .card-etiqueta {
+  transition: color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.pers-eventos-esp .pers-esp-tarjeta:hover .card-etiqueta {
+  color: var(--esmeralda);
+  letter-spacing: 1.7px;
+}
+
+.pers-eventos-esp .pers-esp-tarjeta:hover .pers-esp-media {
+  border-color: var(--dorado-texto);
 }
 
 .pers-a4-silueta {
@@ -4080,148 +4300,226 @@ main:has(.franja-lateral-pers) {
   margin-top: auto;
 }
 
-/* --- 5. Diseños Únicos, Sabores y Tamaños --- */
-.pers-unicos-caja {
-  background-color: var(--bg-tarjeta);
+/* --- 5. Diseños Únicos y A Mano Alzada (Galería escalonada + Panel detalle) --- */
+
+.pers-unicos-seccion {
+  position: relative;
+  overflow: hidden;
+  padding-top: 2.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.franja-greige-unicos {
+  display: none;
+}
+
+.pers-unicos-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.pers-unico-card {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  transition: transform 0.25s ease;
+}
+
+.pers-unico-card.is-active .pers-esp-media {
+  border-color: var(--dorado-trigo);
+  box-shadow: 0 10px 24px rgba(27, 77, 62, 0.14);
+}
+
+.pers-unico-card.is-active .pers-esp-pie h3 {
+  color: var(--dorado-texto);
+}
+
+.pers-unico-panel-detalle {
+  background-color: rgba(250, 246, 240, 0.85);
   border: 1px solid var(--dorado-trigo);
   border-radius: 6px;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 0.95fr 1.25fr;
-  align-items: stretch;
-  box-shadow: 0 8px 24px rgba(44, 37, 35, 0.05);
-}
-
-.pers-unicos-media {
-  min-height: 340px;
-  background-color: var(--bg-secundario);
-}
-
-.pers-unicos-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.pers-unicos-info {
-  padding: 2.25rem 2rem;
+  padding: 2rem 1.85rem;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   text-align: left;
+  transition: opacity 0.2s ease;
 }
 
-.pers-unicos-info .card-etiqueta {
-  align-self: flex-start;
+.pers-unico-panel-detalle .card-etiqueta {
+  margin-bottom: 0.35rem;
 }
 
-.pers-unicos-info h3 {
-  font-size: 2.15rem;
-  line-height: 1.12;
+.pers-unico-panel-detalle h3 {
+  font-size: 1.75rem;
+  line-height: 1.18;
   color: var(--esmeralda);
   margin-bottom: 0.75rem;
 }
 
-.pers-unicos-info p {
-  font-size: 0.96rem;
-  color: var(--texto-suave);
-  line-height: 1.68;
-  margin-bottom: 1rem;
-}
-
-.pers-lista-tecnicas {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
-  color: var(--texto-oscuro);
-}
-
-.pers-lista-tecnicas strong {
-  color: var(--esmeralda);
-}
-
-.pers-unicos-botones {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.85rem;
-  align-items: center;
-}
-
-.pers-sabores-header {
-  max-width: 740px;
-  margin: 0 auto 2.5rem auto;
-  text-align: center;
-}
-
-.pers-sabores-header .subtitulo-seccion {
-  margin-bottom: 0;
-}
-
-.pers-tamanos-bloque {
-  padding-top: 3.75rem;
-  padding-bottom: 4rem;
-}
-
-.pers-tamanos-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-.pers-tamano-card {
-  background-color: var(--bg-tarjeta);
-  border: 1px solid var(--borde-fino);
-  border-radius: 6px;
-  padding: 1.6rem 1.25rem;
-  text-align: center;
-  transition: border-color 0.25s ease, transform 0.25s ease;
-}
-
-.pers-tamano-card:hover {
-  border-color: var(--dorado-trigo);
-  transform: translateY(-2px);
-}
-
-.pers-tamano-etiqueta {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--dorado-trigo);
-  margin-bottom: 0.4rem;
-}
-
-.pers-tamano-card h3 {
-  font-size: 1.75rem;
-  color: var(--esmeralda);
-  margin-bottom: 0.35rem;
-}
-
-.pers-tamano-porciones {
+.pers-unico-panel-detalle p {
   font-size: 0.95rem;
-  font-weight: 600;
+  line-height: 1.65;
   color: var(--texto-oscuro);
+  margin-bottom: 1.15rem;
+}
+
+.pers-unico-panel-pista {
+  font-size: 0.78rem;
+  letter-spacing: 0.4px;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borde-fino);
+  padding-top: 0.75rem;
+}
+
+@media (min-width: 960px) {
+  .franja-greige-unicos {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 6%;
+    width: 45%;
+    background-color: #d8ccb8;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .pers-unicos-seccion .contenedor.pers-unicos-layout {
+    max-width: none;
+    width: 100%;
+    padding-left: 2.5rem;
+    padding-right: 3.5rem;
+    display: grid;
+    grid-template-columns: 58% 40%;
+    gap: 2%;
+    align-items: start;
+  }
+
+  .pers-unicos-galeria {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+    align-items: start;
+    padding-bottom: 5.5rem;
+  }
+
+  .pers-unico-1,
+  .pers-unico-3 {
+    margin-top: 0;
+  }
+
+  .pers-unico-2,
+  .pers-unico-4 {
+    transform: translateY(5.25rem);
+  }
+
+  .pers-unico-2:hover,
+  .pers-unico-4:hover {
+    transform: translateY(calc(5.25rem - 3px));
+  }
+
+  .pers-unicos-contenido {
+    padding-top: 1.25rem;
+    max-width: 520px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .pers-unicos-contenido .pers-bloque-encabezado {
+    margin-bottom: 1.75rem;
+  }
+}
+
+@media (max-width: 959px) {
+  .pers-unicos-galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    max-width: 560px;
+    margin: 0 auto 2rem auto;
+  }
+
+  .pers-unico-panel-detalle {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 1.5rem 1.35rem;
+  }
+}
+
+/* --- 6. Cierre: Mini-guía de 3 pasos en una sola línea --- */
+
+#sec-proceso.pers-cierre-guia {
+  padding-top: 1.5rem;
+  padding-bottom: 2.75rem;
+}
+
+#sec-proceso > .contenedor {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pers-cierre-encabezado {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.pers-pasos-linea {
+  list-style: none;
+  margin: 0 auto 2.5rem auto;
+  padding: 0;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+.pers-paso-item {
+  padding: 0.25rem 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.pers-paso-item:not(:last-child) {
+  border-right: 1px solid var(--borde-fino);
+}
+
+.pers-paso-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--dorado-texto);
+  margin-bottom: 0.5rem;
+}
+
+.pers-paso-item h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--esmeralda);
+  margin: 0 0 0.45rem 0;
+}
+
+.pers-paso-item p {
+  font-size: 0.88rem;
+  line-height: 1.58;
+  color: var(--texto-suave);
   margin: 0;
 }
 
-/* --- 6. Responsive (orden descendente para respetar la cascada) --- */
+.pers-cierre-cta {
+  text-align: center;
+}
+
+/* --- 7. Responsive (orden descendente para respetar la cascada) --- */
 
 @media (max-width: 1100px) {
   .pers-eventos-esp .pers-esp-grid-4,
   .pers-grid.pers-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem 1.5rem;
-  }
-}
-
-@media (max-width: 960px) {
-  .pers-tamanos-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -4284,21 +4582,19 @@ main:has(.franja-lateral-pers) {
     gap: 1.5rem;
   }
 
-  .pers-unicos-caja {
+  .pers-pasos-linea {
     grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-bottom: 2rem;
   }
 
-  .pers-unicos-media {
-    min-height: 230px;
-    height: 230px;
+  .pers-paso-item {
+    padding: 1.25rem 0.75rem;
   }
 
-  .pers-unicos-info {
-    padding: 1.5rem 1.35rem;
-  }
-
-  .pers-unicos-info h3 {
-    font-size: 1.8rem;
+  .pers-paso-item:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid var(--borde-fino);
   }
 
   /* Reglas globales de encabezado móvil conservadas */
@@ -4327,8 +4623,116 @@ main:has(.franja-lateral-pers) {
   }
 }
 
-@media (max-width: 520px) {
-  .pers-tamanos-grid {
-    grid-template-columns: 1fr;
+/* =========================================================
+   PÁGINA PEDIDOS (ESTILO EDITORIAL + RESUMEN VIVO)
+   ========================================================= */
+
+.pedidos-page .catalogo-titulo {
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.pedidos-hero {
+  background-color: rgba(216, 204, 184, 0.28);
+  border-bottom: 1px solid var(--borde-fino);
+  padding-bottom: 2.25rem;
+}
+
+#pedidos.pers-bloque {
+  padding-top: 2.75rem;
+  scroll-margin-top: 120px;
+}
+
+/* Bloques numerados del formulario */
+.pedido-bloque {
+  border: none;
+  margin: 0 0 2rem 0;
+  padding: 0 0 1.75rem 0;
+  border-bottom: 1px solid var(--borde-fino);
+}
+
+.pedido-bloque:last-of-type {
+  border-bottom: none;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.pedido-bloque-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  font-family: 'Raleway', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 300;
+  color: var(--esmeralda);
+  letter-spacing: 0.02em;
+  margin-bottom: 1.25rem;
+  padding: 0;
+}
+
+.pedido-bloque-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(216, 204, 184, 0.55);
+  color: var(--esmeralda);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}
+
+/* Columna lateral sticky y Resumen Vivo */
+@media (min-width: 900px) {
+  .pedidos-columna-lateral {
+    position: sticky;
+    top: 110px;
+    align-self: start;
   }
+}
+
+.pedido-resumen-vivo {
+  background-color: rgba(216, 204, 184, 0.25);
+  border: 1px solid rgba(216, 204, 184, 0.9);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.resumen-vivo-lista {
+  margin: 0.85rem 0 0 0;
+  padding: 0.85rem 1.15rem 1rem 1.15rem;
+  border-top: 1px solid var(--borde-fino);
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.86rem;
+}
+
+.resumen-vivo-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.resumen-vivo-fila dt {
+  color: var(--texto-suave);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.resumen-vivo-fila dd {
+  margin: 0;
+  color: var(--esmeralda);
+  font-weight: 600;
+  text-align: right;
+}
+
+.oculto {
+  display: none !important;
 }
