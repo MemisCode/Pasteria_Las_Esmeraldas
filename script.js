@@ -1,5 +1,5 @@
 // 1. Configuración de conexión y WhatsApp
-const URL_API = "https://script.google.com/macros/s/AKfycbxQ5XnJ81qF-GYzdHcl6GYG8FNX1Wj4l3fGw7b9Ymu8IAtRwnx7z56Dsw8-d_4lV7RsRg/exec";
+const URL_API = "https://script.google.com/macros/s/AKfycbxJ_Ioqwhy_8LyQ9ux8KsQzKL1ehC4mS-TfqRGqkpYVpVgLlEI9w4F1SBG1nVpoFER63Q/exec";
 const NUMERO_WHATSAPP = "84267372";
 const TELEFONO_WA_COMPLETO = `506${NUMERO_WHATSAPP}`;
 
