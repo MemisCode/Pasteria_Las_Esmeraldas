@@ -825,7 +825,17 @@ if (formularioPedidoEl) {
     navWrap.parentNode.insertBefore(espaciador, navWrap.nextSibling);
   }
 
-  function actualizarBarraScroll() {
+    function actualizarBarraScroll() {
+    if (window.innerWidth <= 820) {
+      navWrap.classList.remove("fijada-bajo-logo", "oculta-por-seccion");
+      navWrap.style.top = "";
+      if (espaciador) {
+        espaciador.style.display = "none";
+        espaciador.style.height = "0px";
+      }
+      actualizarPestanaActivaPorScroll();
+      return;
+    }
     const alturaNavbar = navbarEl
       ? Math.round(navbarEl.getBoundingClientRect().height)
       : (window.innerWidth <= 820 ? 158 : 176);
@@ -1897,3 +1907,17 @@ document.addEventListener("DOMContentLoaded", () => {
     true
   );
 })();
+
+// Pequeño "asomo" horizontal en móvil para indicar que los filtros se deslizan
+document.addEventListener("DOMContentLoaded", () => {
+  if (window.innerWidth > 820) return;
+  const filtros = document.querySelector(".catalogo-filtros");
+  if (!filtros || filtros.scrollWidth <= filtros.clientWidth) return;
+
+  setTimeout(() => {
+    filtros.scrollTo({ left: 75, behavior: "smooth" });
+    setTimeout(() => {
+      filtros.scrollTo({ left: 0, behavior: "smooth" });
+    }, 650);
+  }, 500);
+});

@@ -4744,3 +4744,86 @@ main:has(.franja-lateral-pers) .titulo-seccion {
 .oculto {
   display: none !important;
 }
+
+/* =========================================================
+   AJUSTES FINOS PARA MÓVIL
+   ========================================================= */
+@media (max-width: 820px) {
+  .logo-link.logo-texto,
+  .nav-links {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .navbar-hero,
+  .navbar-hero.navbar--fija {
+    padding: 0.65rem 1rem;
+  }
+
+  /* Oculta la barra completa mientras estás arriba en la portada */
+  .navbar-hero:not(.navbar--fija) {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-100%);
+  }
+
+  /* La muestra suavemente al hacer scroll */
+  .navbar-hero.navbar--fija {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  }
+
+  .navbar .logo-link.logo-texto {
+    height: auto;
+  }
+
+  .titulo-seccion,
+  .titulo-seccion.favoritos-titulo-principal {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+  }
+
+  /* 1. Evita que los filtros se peguen debajo del menú al bajar en móvil */
+  .catalogo-navegacion-wrap.fijada-bajo-logo {
+    position: static;
+    top: auto !important;
+    box-shadow: none;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* 2. Convierte las 3 filas de categorías en una sola fila deslizable */
+  .catalogo-filtros {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1.1rem;
+    padding: 0 1.5rem 0 0.5rem;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 5%, black 88%, transparent 100%);
+  }
+
+  .catalogo-filtros::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filtro-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-slider {
+    min-height: 420px;
+    height: 420px;
+  }
+
+  .pedidos-form-caja {
+    padding: 1.35rem 1.1rem;
+  }
+
+}
+
