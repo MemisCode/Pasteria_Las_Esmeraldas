@@ -305,6 +305,13 @@ h1, h2, h3, .precio {
 }
 
 /* Fondos aplicados al pseudoelemento ::before */
+
+.slide-historia,
+.slide-historia::before {
+  background-position: center 80% !important;
+  transform-origin: center 80%;
+}
+
 .slide-historia::before {
   background-position: center 25%;
   background-image:
@@ -4827,3 +4834,176 @@ main:has(.franja-lateral-pers) .titulo-seccion {
 
 }
 
+/* Ornamento editorial bajo la introducción en nosotros.html */
+.ornamento-editorial {
+  max-width: 340px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.ornamento-editorial span {
+  flex: 1;
+  height: 1px;
+  background-color: #c59b6d;
+  opacity: 0.65;
+}
+
+.ornamento-editorial .rombo-centro {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #1b4d3e;
+  transform: rotate(45deg);
+  position: relative;
+  display: inline-block;
+}
+
+/* Línea de historia en 3 columnas (Año grande + Texto + Foto) */
+.linea-historia {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4.5rem;
+}
+
+.etapa-historia {
+  display: grid;
+  grid-template-columns: 220px 1fr 1.05fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.etapa-fecha-grande {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3.5rem, 5vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #1f2421;
+  text-align: center;
+  user-select: none;
+}
+
+.etapa-texto {
+  padding-left: 1.5rem;
+  border-left: 1.5px solid #1b4d3e;
+}
+
+.etapa-anio-movil {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1b4d3e;
+  margin-bottom: 0.35rem;
+}
+
+.etapa-texto h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.45rem;
+  line-height: 1.3;
+  color: #1f2421;
+}
+
+.etapa-texto p {
+  margin: 0;
+  line-height: 1.75;
+  color: #4a4f4c;
+}
+
+.etapa-media,
+.historia-destacada {
+  margin: 0;
+}
+
+.etapa-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+.historia-destacada img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+  display: block;
+}
+
+.etapa-media figcaption,
+.historia-destacada figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.85rem;
+  color: #6b706d;
+  text-align: center;
+}
+
+/* Ajuste para tablets y móviles */
+@media (max-width: 960px) {
+  .etapa-historia {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .etapa-fecha-grande {
+    display: none;
+  }
+
+  .etapa-anio-movil {
+    display: inline-block;
+  }
+
+  .etapa-media {
+    order: -1;
+  }
+}
+
+/* Encabezado con collage de fondo detrás del título */
+.hero-con-collage {
+  position: relative;
+  overflow: hidden;
+  min-height: 310px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-collage-fondo {
+  position: absolute;
+  inset: 0;
+  background-image: url("img/nosotros/nosbanner.webp");
+  background-size: cover;
+  background-position: center 35%;
+  filter: contrast(1.15) brightness(0.88) saturate(1.05);
+  z-index: 0;
+}
+
+.hero-contenido h2 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* Títulos del footer con el mismo estilo editorial liviano */
+.footer-editorial h3 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.03em;
+}
+
+.footer-editorial h4 {
+  font-family: 'Raleway', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}

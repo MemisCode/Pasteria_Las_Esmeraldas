@@ -11,153 +11,162 @@
   <!-- Encabezado / Navbar -->
   <header class="navbar">
     <div class="navbar-inner">
-      <a href="index.html" class="logo-link">
-        <img src="img/logo-clasico.png" alt="Pastelería Las Esmeraldas - Queques Especiales" class="logo-img">
+      <a href="index.html" class="logo-link logo-texto" aria-label="Pastelería Las Esmeraldas - Inicio">
+        <span class="logo-pre">Pastelería</span>
+        <span class="logo-marca">Las Esmeraldas</span>
+        <span class="logo-anio">Desde 1980</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="catalogo.html">Catálogo</a>
         <a href="personalizados.html">Personalizados</a>
         <a href="pedidos.html">Pedidos</a>
-        <a href="nosotros.html" aria-current="page">Nosotros</a>
+        <a href="nosotros.html" class="activo">Nosotros</a>
       </nav>
     </div>
   </header>
 
   <main>
+    
     <!-- Sección 1: Encabezado Editorial -->
-    <section class="catalogo-hero">
+    <section class="catalogo-hero" aria-label="Encabezado Nuestra Historia">
       <div class="catalogo-hero-inner">
         <div class="catalogo-hero-centro">
           <span class="eyebrow-seccion">Tradición Familiar • Desde 1980</span>
           <h1 class="titulo-seccion catalogo-titulo">Nuestra Historia</h1>
           <p class="subtitulo-seccion catalogo-subtitulo">
-            Texto provisional de introducción sobre los inicios de Pastelería Las Esmeraldas en Desamparados y la pasión por hornear con ingredientes reales.
+            Soy Ana María, y hoy me toca cuidar una historia familiar de repostería en Desamparados que comenzó hace más de cuatro décadas.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Sección 2: Historia en dos bloques alternados -->
-    <section class="contenedor nosotros-historia" aria-label="Historia de la pastelería">
+    <!-- Ornamento editorial bajo la introducción -->
+    <div class="ornamento-editorial" aria-hidden="true">
+      <span></span>
+      <i class="rombo-centro"></i>
+      <span></span>
+    </div>
 
-      <!-- Bloque 1: Foto izquierda, texto derecha -->
-      <div class="nosotros-fila">
-        <figure class="nosotros-media">
-          <img
-            src="https://picsum.photos/seed/esmeraldas-origen/800/600"
-            alt="Fotografía provisional de los inicios de la pastelería"
-            loading="lazy"
-          >
-        </figure>
-        <div class="nosotros-texto">
-          <span class="eyebrow-seccion">Los Inicios</span>
-          <h2 class="titulo-seccion">Cuatro décadas de receta artesanal</h2>
+    <!-- Sección 2: Línea de Historia con Fechas Grandes y Fotos -->
+    <section class="contenedor linea-historia" aria-label="Historia de Pastelería Las Esmeraldas contada por Ana María">
+
+      <!-- Etapa 1: 1980 - Doña Lulo -->
+      <article class="etapa-historia">
+        <div class="etapa-fecha-grande" aria-hidden="true">1980</div>
+
+        <div class="etapa-texto">
+          <span class="etapa-anio-movil">1980</span>
+          <h2>Todo empezó con mi abuela, Doña Lulo</h2>
           <p>
-            Párrafo provisional uno: aquí irá el relato de cómo nació el proyecto en 1980, los primeros horneados en casa y el sueño familiar que dio nombre a la pastelería. Puedes extender este bloque a tres o cuatro líneas para equilibrarlo con la altura de la fotografía.
-          </p>
-          <p>
-            Párrafo provisional dos: espacio reservado para mencionar cómo las recetas tradicionales pasaron de generación en generación, conservando siempre el cuidado por el detalle y el trato cercano con cada cliente del cantón.
+            Mi abuela, Doña Lulo, fundó la pastelería en 1980 haciendo queques para familiares y conocidos.
+            Con el tiempo, sus queques empezaron a llamar la atención de más personas, y eso le ayudó a
+            comprar un carro con el que pasó a vender de puerta en puerta. De ahí logró ahorrar para comprar
+            el equipo profesional para la pastelería y finalmente comprar el local que estaba ubicado en
+            El Porvenir de Desamparados.
           </p>
         </div>
-      </div>
 
-      <!-- Bloque 2: Texto izquierda, foto derecha -->
-      <div class="nosotros-fila nosotros-fila-invertida">
-        <figure class="nosotros-media">
-          <img
-            src="https://picsum.photos/seed/esmeraldas-taller/800/600"
-            alt="Fotografía provisional del taller y horneado diario"
-            loading="lazy"
-          >
+        <figure class="etapa-media">
+          <img src="img/nosotros/lulo.webp" alt="Doña Lulo, fundadora de Pastelería Las Esmeraldas" loading="lazy">
+          <figcaption>Doña Lulo, fundadora de la pastelería en 1980.</figcaption>
         </figure>
-        <div class="nosotros-texto">
-          <span class="eyebrow-seccion">Nuestra Esencia</span>
-          <h2 class="titulo-seccion">Ingredientes reales, sin atajos</h2>
+      </article>
+
+      <!-- Foto destacada: El primer local -->
+      <figure class="historia-destacada">
+        <img src="img/nosotros/oldlocal.webp" alt="Antiguo local de Pastelería Las Esmeraldas en El Porvenir de Desamparados" loading="lazy">
+        <figcaption>Nuestro primer local en El Porvenir de Desamparados.</figcaption>
+      </figure>
+
+      <!-- Etapa 2: 1990 - Nidia e Hilda -->
+      <article class="etapa-historia">
+        <div class="etapa-fecha-grande" aria-hidden="true">1990</div>
+
+        <div class="etapa-texto">
+          <span class="etapa-anio-movil">1990 – 2020</span>
+          <h2>Mi mamá, Nidia, junto a Hilda</h2>
           <p>
-            Párrafo provisional tres: aquí puedes detallar tu compromiso diario con la harina, huevos, leche y mantequilla reales, sin mejorantes ni preservantes, explicando por qué cada queque y relleno artesanal sabe a hecho en casa.
-          </p>
-          <p>
-            Párrafo provisional cuatro: espacio final para hablar sobre cómo acompañan hoy cumpleaños, bodas y reuniones familiares en Desamparados, combinando los diseños clásicos de siempre con decoraciones personalizadas.
+            Mi abuela mantuvo la pastelería hasta que se pensionó alrededor del año 1990. Después, mi
+            mamá, Nidia, pasó a tomar las riendas de la pastelería junto a Hilda, y juntas la mantuvieron
+            funcionando hasta el año 2020, cuando mi mamá se pensionó y doña Hilda también decidió retirarse.
           </p>
         </div>
-      </div>
+
+        <figure class="etapa-media">
+          <img src="img/nosotros/nidia_hilda.webp" alt="Nidia e Hilda al frente de Pastelería Las Esmeraldas" loading="lazy">
+          <figcaption>Mi mamá, Nidia, y doña Hilda durante tres décadas al frente del negocio.</figcaption>
+        </figure>
+      </article>
+
+      <!-- Etapa 3: 2020 - Ana María -->
+      <article class="etapa-historia">
+        <div class="etapa-fecha-grande" aria-hidden="true">2020</div>
+
+        <div class="etapa-texto">
+          <span class="etapa-anio-movil">Desde 2020</span>
+          <h2>Al frente de la pastelería</h2>
+          <p>
+            A partir de 2020 tomé el control de la pastelería y hoy soy quien la administra, con el
+            compromiso de seguir acompañando a nuestros clientes con el mismo cariño de siempre.
+          </p>
+        </div>
+
+        <figure class="etapa-media">
+          <img src="img/ana-maria.jpg" alt="Ana María, actual administradora de Pastelería Las Esmeraldas" loading="lazy">
+          <figcaption>Ana María, tercera generación a cargo de Pastelería Las Esmeraldas.</figcaption>
+        </figure>
+      </article>
 
     </section>
 
-    <!-- Sección 3: Ubicación y contacto (conectada a Sección 7 de script.js) -->
-    <section class="catalogo-notas-banda" aria-label="Ubicación del local">
-      <div class="nosotros-ubicacion">
-        <span class="catalogo-nota-eyebrow">Visítanos</span>
-        <h2>Nuestro Local en Desamparados</h2>
-        <p id="texto-direccion" class="nosotros-direccion">
-          Desamparados, San José, Costa Rica (aquí puedes escribir la dirección exacta o señas del local)
-        </p>
+    <!-- Sección 3: Nuestra Ubicación -->
+    <section id="ubicacion" class="contenedor contenedor-amplio seccion-visita">
+      <div class="visita-grid">
 
-        <div class="nosotros-acciones">
-          <a
-            id="link-whatsapp-ubicacion"
-            href="https://wa.me/50684267372"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primario"
-          >
-            Pedir ubicación por WhatsApp
-          </a>
-          <button type="button" id="btn-copiar-direccion" class="btn btn-secundario">
-            Copiar dirección
-          </button>
+        <!-- Columna izquierda: fotografía limpia -->
+        <div class="visita-media">
+          <img src="img/desamp.jpg" alt="Desamparados, San José - Pastelería Las Esmeraldas" />
         </div>
+
+        <!-- Columna derecha: ubicación, señas y botones -->
+        <div class="visita-info">
+          <span class="visita-eyebrow">Coordina tu visita o retiro</span>
+          <h2 class="visita-titulo">Nuestra Ubicación</h2>
+
+          <div class="visita-detalles">
+            <p class="visita-ciudad">Gravilias, Desamparados, San José</p>
+            <p id="texto-direccion" class="visita-direccion">
+              Villa Nueva, contiguo a la iglesia católica, Gravilias, Desamparados, San José
+            </p>
+            <p class="visita-nota">
+              Retiro de encargos previa coordinación de fecha y horario.
+            </p>
+          </div>
+
+          <p class="visita-texto">
+            Solicita el pin por WhatsApp o copia las señas para llevarlas en tu teléfono.
+          </p>
+
+          <div class="visita-acciones">
+            <a
+              id="link-whatsapp-ubicacion"
+              href="https://wa.me/50684267372?text=Hola%2C%20me%20gustar%C3%ADa%20que%20me%20compartan%20la%20ubicaci%C3%B3n%20de%20Pasteler%C3%ADa%20Las%20Esmeraldas."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primario"
+            >
+              Pedir ubicación por WhatsApp
+            </a>
+
+            <button type="button" id="btn-copiar-direccion" class="btn btn-secundario">
+              Copiar dirección
+            </button>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
-
-  <!-- 6. Nuestra Ubicación -->
-  <section id="nosotros" class="contenedor contenedor-amplio seccion-visita">
-    <div class="visita-grid">
-
-      <!-- Columna izquierda: fotografía limpia, sin mapa ni textos encima -->
-      <div class="visita-media">
-        <img src="img/desamp.jpg" alt="Desamparados, San José - Pastelería Las Esmeraldas" />
-      </div>
-
-      <!-- Columna derecha: ubicación, señas y botones unificados -->
-      <div class="visita-info">
-        <span class="visita-eyebrow">Coordina tu visita o retiro</span>
-        <h2 class="visita-titulo">Nuestra Ubicación</h2>
-
-        <div class="visita-detalles">
-          <p class="visita-ciudad">Desamparados, San José</p>
-          <p id="texto-direccion" class="visita-direccion">
-            [Escribe aquí tus señas o dirección exacta en Desamparados, Costa Rica]
-          </p>
-          <p class="visita-nota">
-            Retiro de encargos previa coordinación de fecha y horario.
-          </p>
-        </div>
-
-        <p class="visita-texto">
-          Solicita el pin por WhatsApp o copia las señas para llevarlas en tu teléfono.
-        </p>
-
-        <div class="visita-acciones">
-          <a
-            id="link-whatsapp-ubicacion"
-            href="https://wa.me/50684267372?text=Hola%2C%20me%20gustar%C3%ADa%20que%20me%20compartan%20la%20ubicaci%C3%B3n%20de%20Pasteler%C3%ADa%20Las%20Esmeraldas."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-primario"
-          >
-            Pedir ubicación por WhatsApp
-          </a>
-
-          <button type="button" id="btn-copiar-direccion" class="btn btn-secundario">
-            Copiar dirección
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </section>
 
   <!-- Pie de Página -->
   <footer id="contacto" class="footer-editorial">
