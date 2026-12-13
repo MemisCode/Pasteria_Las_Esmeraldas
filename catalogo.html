@@ -44,34 +44,9 @@
         </div>
 
         <div class="catalogo-hero-media" aria-hidden="true">
-          <img src="img/default.webp" alt="">
+          <img src="img/catalogo/catalogobanner.webp" alt="Banner de catálogo">
         </div>
       </div>
-
-      <!-- Navegación de categorías tipo pestaña editorial -->
-      <div class="catalogo-navegacion-wrap" id="catalogoNavegacionWrap">
-        <nav class="catalogo-filtros" aria-label="Filtrar productos por categoría">
-          <button type="button" class="filtro-btn activo" data-filtro="todos">
-            Todos <span class="filtro-conteo">(9)</span>
-          </button>
-          <button type="button" class="filtro-btn" data-filtro="queques">
-            Queques <span class="filtro-conteo">(4)</span>
-          </button>
-          <button type="button" class="filtro-btn" data-filtro="especiales">
-            Especiales <span class="filtro-conteo">(1)</span>
-          </button>
-          <button type="button" class="filtro-btn" data-filtro="tortas-frias">
-            Frías <span class="filtro-conteo">(1)</span>
-          </button>
-          <button type="button" class="filtro-btn" data-filtro="arrollados">
-            Arrollados <span class="filtro-conteo">(1)</span>
-          </button>
-          <button type="button" class="filtro-btn" data-filtro="postres">
-            Postres <span class="filtro-conteo">(2)</span>
-          </button>
-        </nav>
-      </div>
-    </section>
 
     <!-- =========================================================
     SECCIÓN: TRADICIONALES SELECTOR DE QUEQUES
@@ -91,23 +66,32 @@
           <div class="franja-trad-botones" role="group" aria-label="Seleccionar tamaño tradicional">
             <button type="button" class="trad-opcion" data-tamano="mini">
               <span class="trad-cuadro" aria-hidden="true">
-                <img src="img/minisilueta.svg" alt="">
+                <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="23" y="21" width="18" height="14" rx="2.5"/>
+                  <path d="M23 26c3 1.8 6-1.8 9 0s6-1.8 9 0"/>
+                  <line x1="18" y1="36.5" x2="46" y2="36.5"/>
+                </svg>
               </span>
-              <span class="trad-etiqueta">Mini</span>
             </button>
 
             <button type="button" class="trad-opcion" data-tamano="pequeno">
               <span class="trad-cuadro" aria-hidden="true">
-                <img src="img/peqsilueta.svg" alt="">
+                <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="19" y="19" width="26" height="16" rx="2.5"/>
+                  <path d="M19 24.5c4.3 2 8.7-2 13 0s8.7-2 13 0"/>
+                  <line x1="14" y1="36.5" x2="50" y2="36.5"/>
+                </svg>
               </span>
-              <span class="trad-etiqueta">Pequeño</span>
             </button>
 
             <button type="button" class="trad-opcion" data-tamano="mediano">
               <span class="trad-cuadro" aria-hidden="true">
-                <img src="img/medsilueta.svg" alt="">
+                <svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="19" y="19" width="26" height="16" rx="2.5"/>
+                  <path d="M19 24.5c4.3 2 8.7-2 13 0s8.7-2 13 0"/>
+                  <line x1="14" y1="36.5" x2="50" y2="36.5"/>
+                </svg>
               </span>
-              <span class="trad-etiqueta">Mediano</span>
             </button>
           </div>
         </div>
@@ -136,7 +120,10 @@
         <!-- MITAD IZQUIERDA (50%): Encabezado + Botones en fila + Información -->
         <div class="franja-grande-texto">
           <span class="eyebrow-seccion calc-eyebrow-mini">TAMAÑOS GRANDES Y VARIOS PISOS</span>
-          <h2 id="grandeTitulo" class="titulo-seccion calc-subtitulo-franja">¿Celebración grande? Dinos cuántas porciones necesitas</h2>
+          <h2 class="titulo-seccion calc-subtitulo-franja">
+              ¿Celebración en grande?<br>
+              Dinos cuántas porciones necesitas
+          </h2>
 
           <div class="franja-grande-botones" role="group" aria-label="Seleccionar tamaño grande">
             <button type="button" class="grande-opcion" data-tamano="grande">
@@ -222,6 +209,7 @@
     <!-- =========================================================
     SECCIÓN: ESPECIALIDADES (TORTA FRÍA · CHOCOLATE · TRES LECHES)
          ========================================================= -->
+
     <section id="sec-especialidades" class="franja-esp">
       <div class="franja-esp-contenedor">
         <div class="franja-esp-encabezado">
@@ -245,14 +233,14 @@
             data-titulo="Torta Fría"
             data-etiqueta="Refrigerada · Fresca"
             data-porciones="12 porciones"
-            data-relleno="Crema y receta fría de la casa"
-            data-precio="Por definir"
+            data-relleno="Crema Chantilly y jalea de fresa artesanal o melocotón"
+            data-precio="₡16 000" data-precio-num="16000"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
-            data-imagen="img/personalizados/trtfr.webp"
-            data-descripcion="Torta fría de textura ligera, fresca y equilibrada en dulzor, ideal para tardes cálidas y celebraciones familiares. Preparada bajo pedido con al menos 24 a 48 horas de anticipación."
+            data-imagen="img/catalogo/tortafria.webp"
+            data-descripcion="Torta fría de textura ligera, en sabor de fresa artesanal o melocotón, fresca y equilibrada en dulzor, ideal para tardes cálidas y celebraciones familiares. Preparada bajo pedido con al menos 24 a 48 horas de anticipación."
           >
             <div class="esp-tarjeta-media">
-              <img src="img/personalizados/trtfr.webp" alt="Torta Fría artesanal">
+              <img src="img/catalogo/tortafria.webp" alt="Torta Fría artesanal">
             </div>
             <div class="esp-tarjeta-pie">
               <h3>Torta Fría</h3>
@@ -272,13 +260,13 @@
             data-etiqueta="Especialidad de Casa"
             data-porciones="12 porciones"
             data-relleno="Receta de chocolate artesanal"
-            data-precio="Por definir"
+            data-precio="₡16 000" data-precio-num="16000"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
             data-imagen="img/personalizados/qchoc.webp"
             data-descripcion="Miga húmeda y suave con intenso sabor a cacao horneada en casa, sin mejorantes ni preservantes. Perfecta para los amantes del chocolate clásico."
           >
             <div class="esp-tarjeta-media">
-              <img src="img/personalizados/qchoc.webp" alt="Queque de Chocolate artesanal">
+              <img src="img/catalogo/tortachoc.webp" alt="Queque de Chocolate artesanal">
             </div>
             <div class="esp-tarjeta-pie">
               <h3>Queque de Chocolate</h3>
@@ -298,13 +286,13 @@
             data-etiqueta="Especialidad de Casa"
             data-porciones="12 porciones"
             data-relleno="Bañado artesanal de tres leches"
-            data-precio="Por definir"
+            data-precio="₡16 000" data-precio-num="16000"
             data-tiempo="Encargar con 24 a 48 horas de anticipación"
             data-imagen="img/catalogo/torta-tresl.webp"
             data-descripcion="Torta de tres leches preparada bajo pedido, con bizcocho esponjoso bañado en mezcla tradicional de tres leches y acabado especial de la casa."
           >
             <div class="esp-tarjeta-media">
-              <img src="img/catalogo/torta-tresl.webp" alt="Torta de Tres Leches artesanal">
+              <img src="img/catalogo/torta3l.webp" alt="Torta de Tres Leches artesanal">
             </div>
             <div class="esp-tarjeta-pie">
               <h3>Torta de Tres Leches</h3>

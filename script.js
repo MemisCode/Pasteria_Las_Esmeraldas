@@ -1,5 +1,5 @@
 // 1. Configuración de conexión y WhatsApp
-const URL_API = "https://script.google.com/macros/s/AKfycbxJ_Ioqwhy_8LyQ9ux8KsQzKL1ehC4mS-TfqRGqkpYVpVgLlEI9w4F1SBG1nVpoFER63Q/exec";
+const URL_API = "https://script.google.com/macros/s/AKfycbxQ5XnJ81qF-GYzdHcl6GYG8FNX1Wj4l3fGw7b9Ymu8IAtRwnx7z56Dsw8-d_4lV7RsRg/exec";
 const NUMERO_WHATSAPP = "84267372";
 const TELEFONO_WA_COMPLETO = `506${NUMERO_WHATSAPP}`;
 
@@ -59,7 +59,7 @@ const TELEFONO_WA_COMPLETO = `506${NUMERO_WHATSAPP}`;
 })();
 
 // 3. Función para llevar un producto elegido al formulario de pedidos
-function seleccionarProducto(nombreProducto, precioBase, porcionesSugeridas) {
+function seleccionarProducto(nombreProducto, precioBase, porcionesSugeridas, imagenUrl = "") {
   // Auto-corrige si llegan invertidos (porciones en 2do parámetro y precio en 3ro)
   if (
     typeof precioBase === "string" &&
@@ -80,8 +80,13 @@ function seleccionarProducto(nombreProducto, precioBase, porcionesSugeridas) {
     if (nombreProducto) params.set("producto", nombreProducto);
     if (precioBase) params.set("precio", precioBase);
     if (porcionesSugeridas) params.set("porciones", porcionesSugeridas);
+    if (imagenUrl) params.set("img", imagenUrl);
     window.location.href = `pedidos.html?${params.toString()}`;
     return;
+  }
+
+  if (imagenUrl) {
+    imagenPersonalizadaActiva = imagenUrl;
   }
 
   // Detectar si viene con un detalle entre paréntesis, ej: "Queque Personalizado (Boda)"
@@ -151,11 +156,68 @@ const IMAGENES_PEDIDO = {
   "Queque Pequeño": "img/catalogo/qpeq.webp",
   "Queque Mediano": "img/catalogo/qmed.webp",
   "Queque Grande": "img/catalogo/qgrd.webp",
+  "Queque 20": "img/catalogo/q20.webp",
+  "Queque 24": "img/catalogo/q24.webp",
+  "Queque 28": "img/catalogo/q28.webp",
+  "Queque 32": "img/catalogo/q32.webp",
   "Queque Especiales": "img/catalogo/especiales.webp",
-  "Queque Personalizado": "img/personalizados/personalizados.webp"
+  "Queque Personalizado": "img/personalizados/personalizados.webp",
+  "Arrollado": "img/catalogo/arro.webp",
+  "Flan de coco": "img/catalogo/flanc.webp",
+  "Torta de Tres Leches": "img/catalogo/torta3l.webp",
+  "Torta de 3 Leches": "img/catalogo/torta3l.webp",
+  "Torta Fría": "img/catalogo/tortafria.webp",
+  "Queque de Chocolate": "img/catalogo/tortachoc.webp"
 };
 
+const PRECIOS_RELLENOS = {
+  "Leche condensada":           { mini: 0,   mediano: 0,    grande: 0 },
+  "Leche Condensada Adicional": { mini: 125, mediano: 750,  grande: 1500 },
+  "Jalea de fresa":             { mini: 675, mediano: 1250, grande: 2500 },
+  "Jalea de piña":              { mini: 675, mediano: 1250, grande: 2500 },
+  "Leche condensada con coco":  { mini: 350, mediano: 700,  grande: 1395 },
+  "Leche condensada con higos": { mini: 625, mediano: 1250, grande: 2495 },
+  "Sin relleno":                { mini: 0,   mediano: 0,    grande: 0 }
+};
+
+function obtenerCategoriaTamanoWeb(nombreQueque) {
+  const n = (nombreQueque || "").toLowerCase();
+  if (n.includes("mini")) return "mini";
+  if (n.includes("pequeño") || n.includes("mediano")) return "mediano";
+  return "grande"; // Grande, 20, 24, 28, 32 y Queque de Chocolate
+}
+
+function obtenerInfoRellenoWeb() {
+  const deco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value || "Tradicional";
+  if (deco !== "Personalizado") {
+    return { nombre: "Leche condensada", costo: 0 };
+  }
+
+  const nombre = document.getElementById("relleno")?.value || "Leche condensada";
+  const tarifa = PRECIOS_RELLENOS[nombre];
+  if (!tarifa) return { nombre, costo: 0 };
+
+  // Si usó la calculadora de varios pisos, suma el relleno de cada piso
+  const prodVal = document.getElementById("producto")?.value || "";
+  if (
+    (prodVal === "Queque mayor a 20 porciones" || prodVal.toLowerCase().includes("personalizado")) &&
+    window.resultadoPedidoEspecial &&
+    !window.resultadoPedidoEspecial.excedeMaximo &&
+    Array.isArray(window.resultadoPedidoEspecial.pisos)
+  ) {
+    const costo = window.resultadoPedidoEspecial.pisos.reduce(
+      (sum, piso) => sum + (tarifa[obtenerCategoriaTamanoWeb(piso.nombre)] || 0),
+      0
+    );
+    return { nombre, costo };
+  }
+
+  const costo = tarifa[obtenerCategoriaTamanoWeb(prodVal)] || 0;
+  return { nombre, costo };
+}
+
 let tecnicaPersonalizadaActiva = "";
+let imagenPersonalizadaActiva = "";
 
 function detectarTecnicaDesdeTexto(texto = "") {
   const t = String(texto).toLowerCase();
@@ -256,13 +318,21 @@ function actualizarResumenProducto(nombreValor, porcionesTexto, precioTexto = ""
       radioPersonalizado.dispatchEvent(new Event("change", { bubbles: true }));
     }
   } else if (esPersonalizado) {
-    imgEl.src = IMAGENES_PEDIDO["Queque Personalizado"] || "img/personalizados/personalizados.webp";
+    imgEl.src =
+      imagenPersonalizadaActiva ||
+      IMAGENES_PEDIDO["Queque Personalizado"] ||
+      "img/personalizados/personalizados.webp";
   } else {
     const claveCoincidente = Object.keys(IMAGENES_PEDIDO).find((clave) =>
       nombreLower.includes(clave.toLowerCase())
     );
-    imgEl.src = claveCoincidente ? IMAGENES_PEDIDO[claveCoincidente] : "img/catalogo/grandes.webp";
+    imgEl.src = claveCoincidente ? IMAGENES_PEDIDO[claveCoincidente] : "img/default.webp";
   }
+
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    imgEl.src = "img/default.webp";
+  };
 
   imgEl.alt = `Imagen de ${tituloMostrar}`;
 
@@ -398,6 +468,7 @@ if (selectProductoEl) {
 
     if (!(this.value || "").toLowerCase().includes("personalizado")) {
       tecnicaPersonalizadaActiva = "";
+      imagenPersonalizadaActiva = "";
     }
 
     const panelPorcionesPedido = document.getElementById("panel-porciones-pedido");
@@ -445,7 +516,8 @@ if (selectProductoEl) {
     seleccionarProducto(
       prodParam,
       urlParams.get("precio") || "Por definir",
-      urlParams.get("porciones") || ""
+      urlParams.get("porciones") || "",
+      urlParams.get("img") || ""
     );
   }
 }
@@ -472,7 +544,7 @@ actualizarMinimoFecha();
   };
 
   function abrirModal(btn) {
-    const tarjetaPadre = btn.closest(".card, .catalogo-card");
+    const tarjetaPadre = btn.closest(".card, .catalogo-card, .esp-tarjeta");
     const selectorBase = tarjetaPadre ? tarjetaPadre.querySelector("#base-queque-personalizado") : null;
 
     let productoFinal = btn.dataset.producto || btn.dataset.titulo || "";
@@ -516,8 +588,11 @@ actualizarMinimoFecha();
     }
 
     if (mediaEl) {
-      if (btn.dataset.imagen) {
-        mediaEl.innerHTML = `<img src="${btn.dataset.imagen}" alt="${tituloFinal || "Producto"}">`;
+      const imgTarjeta = btn.querySelector("img") || tarjetaPadre?.querySelector("img");
+      const rutaImagen = imgTarjeta?.getAttribute("src") || btn.dataset.imagen || "";
+
+      if (rutaImagen) {
+        mediaEl.innerHTML = `<img src="${rutaImagen}" alt="${tituloFinal || "Producto"}" onerror="this.onerror=null;this.src='img/default.webp';">`;
       } else {
         mediaEl.innerHTML = `<span>${tituloFinal || "Especialidad"}</span>`;
       }
@@ -570,6 +645,7 @@ actualizarMinimoFecha();
 })();
 
 // 6. Envío del formulario a la pestaña "Pedidos" + Redirección a WhatsApp
+
 const formularioPedidoEl = document.getElementById("formularioPedido");
 if (formularioPedidoEl) {
   formularioPedidoEl.addEventListener("submit", async function (e) {
@@ -581,94 +657,124 @@ if (formularioPedidoEl) {
       btn.disabled = true;
     }
 
-    const idPedido = "P-" + Math.floor(1000 + Math.random() * 9000);
-    let tipoProducto = document.getElementById("producto")?.value || "";
-    let porcionesCalculadas = "";
-    if (tipoProducto === "Queque mayor a 20 porciones") {
-      if (!window.resultadoPedidoEspecial || window.resultadoPedidoEspecial.excedeMaximo) {
-        alert("Ingresa una cantidad válida de porciones (hasta 105) o usa el botón de WhatsApp para cotizar tu evento grande.");
-        if (btn) {
-          btn.innerText = "Registrar Pedido";
-          btn.disabled = false;
-        }
-        document.getElementById("calc-porciones-ped")?.focus();
-        return;
-      }
-      tipoProducto = window.resultadoPedidoEspecial.nombre;
-      porcionesCalculadas = `${window.resultadoPedidoEspecial.porciones} porciones`;
-    }
-    const rellenoSeleccionado = document.getElementById("relleno")?.value || "Leche condensada";
-    const esQueque = tipoProducto.toLowerCase().includes("queque");
-
-    let resumenOpciones = "";
-    let notaImagenWhatsApp = "";
-
-    if (esQueque) {
-      const tipoDeco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value || "Tradicional";
-      let colorElegido = inputColorSeleccionado?.value || "Predeterminado";
-      if (colorElegido === "Otro" && inputColorOtro?.value.trim()) {
-        colorElegido = inputColorOtro.value.trim();
-      }
-
-      const extrasMarcados = Array.from(document.querySelectorAll('input[name="extras_queque"]:checked'))
-        .map((cb) => cb.value);
-
-      resumenOpciones = `Decoración: ${tipoDeco} | Color: ${colorElegido}`;
-
-      if (tipoDeco === "Personalizado") {
-        if (extrasMarcados.length > 0) {
-          resumenOpciones += ` | Extras: ${extrasMarcados.join(", ")}`;
-        }
-        const opcionImagen = document.getElementById("imagen_whatsapp")?.value || "No";
-        if (opcionImagen !== "No") {
-          resumenOpciones += ` | Imagen: ${opcionImagen}`;
-          notaImagenWhatsApp = `\n📎 *Imagen:* ${opcionImagen} (la adjunto a continuación).`;
-        }
-      }
-    }
-
-    const detallesUsuario = document.getElementById("detalles")?.value.trim() || "";
-    const partesDetalles = [`Relleno: ${rellenoSeleccionado}`];
-    if (resumenOpciones) partesDetalles.push(resumenOpciones);
-    if (detallesUsuario) partesDetalles.push(detallesUsuario);
-    const detallesCompletos = partesDetalles.join(" — ");
-
-    const opcionActual = selectProductoEl?.options[selectProductoEl.selectedIndex];
-    const porcionesRef = porcionesCalculadas || (opcionActual ? (opcionActual.getAttribute("data-porciones") || "N/A") : "N/A");
-
-    const datosPedido = {
-      accion: "nuevo_pedido",
-      id_pedido: idPedido,
-      nombre_cliente: document.getElementById("nombre")?.value.trim() || "",
-      telefono: document.getElementById("telefono")?.value.trim() || "",
-      fecha_entrega: inputFechaEl?.value || "",
-      tipo_producto: tipoProducto,
-      relleno: rellenoSeleccionado,
-      detalles_producto: detallesCompletos,
-      porciones: porcionesRef,
-      metodo_entrega: document.getElementById("entrega")?.value || "",
-      monto_total: document.getElementById("monto_estimado")?.value || "Por definir",
-      estado_pago: "Pendiente (Web)"
-    };
-
-    const fechaLegible = datosPedido.fecha_entrega.replace("T", " a las ");
-
-    const mensajeWhatsApp =
-      `¡Hola Pastelería Las Esmeraldas! 🎂 Acabo de registrar mi pedido en la página web:\n\n` +
-      `📌 *Orden:* ${datosPedido.id_pedido}\n` +
-      `👤 *Cliente:* ${datosPedido.nombre_cliente}\n` +
-      `📞 *Teléfono:* ${datosPedido.telefono}\n` +
-      `🍰 *Producto:* ${datosPedido.tipo_producto}\n` +
-      `🍯 *Relleno:* ${datosPedido.relleno}\n` +
-      (resumenOpciones ? `🎨 *Opciones:* ${resumenOpciones}\n` : "") +
-      `📅 *Entrega:* ${fechaLegible}\n` +
-      `🚚 *Modalidad:* ${datosPedido.metodo_entrega}\n` +
-      `📝 *Detalles:* ${detallesUsuario}${notaImagenWhatsApp}\n\n` +
-      `Quedo atento(a) para confirmar el monto y realizar el adelanto por SINPE Móvil.`;
-
-    const urlWhatsApp = `https://wa.me/${TELEFONO_WA_COMPLETO}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+    let urlWhatsApp = "";
 
     try {
+      const idPedido = "P-" + Math.floor(1000 + Math.random() * 9000);
+      let tipoProducto = document.getElementById("producto")?.value || "";
+      let porcionesCalculadas = "";
+
+      if (tipoProducto === "Queque mayor a 20 porciones") {
+        if (!window.resultadoPedidoEspecial || window.resultadoPedidoEspecial.excedeMaximo) {
+          alert("Ingresa una cantidad válida de porciones (hasta 105) o usa el botón de WhatsApp para cotizar tu evento grande.");
+          document.getElementById("calc-porciones-ped")?.focus();
+          return;
+        }
+        tipoProducto = window.resultadoPedidoEspecial.nombre;
+        porcionesCalculadas = `${window.resultadoPedidoEspecial.porciones} porciones`;
+      }
+
+      if (
+        tipoProducto.toLowerCase().includes("personalizado") &&
+        window.resultadoPedidoEspecial &&
+        !window.resultadoPedidoEspecial.excedeMaximo
+      ) {
+        tipoProducto = `${tipoProducto} · ${window.resultadoPedidoEspecial.nombre}`;
+        porcionesCalculadas = `${window.resultadoPedidoEspecial.porciones} porciones`;
+      }
+
+      const { nombre: rellenoSeleccionado, costo: costoRelleno } = obtenerInfoRellenoWeb();
+      const esQueque = tipoProducto.toLowerCase().includes("queque");
+
+      const partesDetalles = [];
+      let notaImagenWhatsApp = "";
+
+      if (esQueque) {
+        const tipoDeco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value || "Tradicional";
+        partesDetalles.push(`Decoración: ${tipoDeco}`);
+
+        if (tipoDeco === "Personalizado") {
+          partesDetalles.push(
+            costoRelleno > 0
+              ? `Relleno: ${rellenoSeleccionado} (+₡${costoRelleno.toLocaleString("es-CR")})`
+              : `Relleno: ${rellenoSeleccionado}`
+          );
+        }
+
+        let colorElegido = inputColorSeleccionado?.value || "";
+        if (colorElegido === "Otro") {
+          colorElegido = inputColorOtro?.value.trim() || "";
+        }
+        if (colorElegido) partesDetalles.push(`Color: ${colorElegido}`);
+
+        if (tipoDeco === "Personalizado") {
+          const extrasMarcados = Array.from(document.querySelectorAll('input[name="extras_queque"]:checked'))
+            .map((cb) => cb.value);
+          if (extrasMarcados.length > 0) {
+            partesDetalles.push(`Técnicas: ${extrasMarcados.join(", ")}`);
+          }
+          const opcionImagen = document.getElementById("imagen_whatsapp")?.value || "No";
+          if (opcionImagen !== "No") {
+            partesDetalles.push(`Imagen: ${opcionImagen}`);
+            notaImagenWhatsApp = `\n📎 *Imagen:* ${opcionImagen} (la adjunto a continuación).`;
+          }
+        }
+      }
+
+      const detallesUsuario = document.getElementById("detalles")?.value.trim() || "";
+      if (detallesUsuario) partesDetalles.push(`Notas: ${detallesUsuario}`);
+      const detallesCompletos = partesDetalles.join("\n") || "Sin detalles adicionales";
+
+      const opcionActual = selectProductoEl?.options[selectProductoEl.selectedIndex];
+      const porcionesRef = porcionesCalculadas || (opcionActual ? (opcionActual.getAttribute("data-porciones") || "N/A") : "N/A");
+
+      // Calcular monto total sumando el relleno si el precio base es numérico
+      const montoBaseRaw = document.getElementById("monto_estimado")?.value || "Por definir";
+      const montoBaseNum = Number(String(montoBaseRaw).replace(/[^\d.]/g, ""));
+      const montoFinal = Number.isFinite(montoBaseNum) && montoBaseNum > 0
+        ? montoBaseNum + costoRelleno
+        : "Por definir";
+
+      const datosPedido = {
+        accion: "nuevo_pedido",
+        id_pedido: idPedido,
+        nombre_cliente: document.getElementById("nombre")?.value.trim() || "",
+        telefono: document.getElementById("telefono")?.value.trim() || "",
+        fecha_entrega: inputFechaEl?.value || "",
+        tipo_producto: tipoProducto,
+        relleno: rellenoSeleccionado,
+        detalles_producto: detallesCompletos,
+        porciones: porcionesRef,
+        metodo_entrega: document.getElementById("entrega")?.value || "",
+        monto_total: montoFinal,
+        estado_pago: "Pendiente (Web)",
+        adelanto: 0,
+        saldo: typeof montoFinal === "number" ? montoFinal : 0
+      };
+
+      const fechaLegible = datosPedido.fecha_entrega.replace("T", " a las ");
+      const textoRellenoWa = costoRelleno > 0
+        ? `${rellenoSeleccionado} (+₡${costoRelleno.toLocaleString("es-CR")})`
+        : rellenoSeleccionado;
+      const textoMontoWa = typeof montoFinal === "number"
+        ? `₡${montoFinal.toLocaleString("es-CR")} (base + relleno)`
+        : "Por definir";
+
+      const mensajeWhatsApp =
+        `¡Hola Pastelería Las Esmeraldas! 🎂 Acabo de registrar mi pedido en la página web:\n\n` +
+        `📌 *Orden:* ${datosPedido.id_pedido}\n` +
+        `👤 *Cliente:* ${datosPedido.nombre_cliente}\n` +
+        `📞 *Teléfono:* ${datosPedido.telefono}\n` +
+        `🍰 *Producto:* ${datosPedido.tipo_producto}\n` +
+        `🍯 *Relleno:* ${textoRellenoWa}\n` +
+        `💰 *Estimado:* ${textoMontoWa}\n` +
+        `📅 *Entrega:* ${fechaLegible}\n` +
+        `🚚 *Modalidad:* ${datosPedido.metodo_entrega}\n` +
+        `📝 *Detalles:*\n${detallesCompletos}${notaImagenWhatsApp}\n\n` +
+        `Quedo atento(a) para confirmar el monto final y realizar el adelanto por SINPE Móvil.`;
+
+      urlWhatsApp = `https://wa.me/${TELEFONO_WA_COMPLETO}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+
       await fetch(URL_API, {
         method: "POST",
         mode: "no-cors",
@@ -699,9 +805,13 @@ if (formularioPedidoEl) {
 
       window.location.href = urlWhatsApp;
     } catch (error) {
-      alert("Hubo un inconveniente al registrar en el sistema, pero te redirigiremos a WhatsApp para atender tu pedido.");
       console.error("Error al registrar pedido:", error);
-      window.location.href = urlWhatsApp;
+      if (urlWhatsApp) {
+        alert("Hubo un inconveniente al registrar en el sistema, pero te redirigiremos a WhatsApp para atender tu pedido.");
+        window.location.href = urlWhatsApp;
+      } else {
+        alert("Ocurrió un error al procesar el formulario. Revisa los datos e intenta de nuevo.");
+      }
     } finally {
       if (btn) {
         btn.innerText = "Registrar Pedido";
@@ -710,6 +820,7 @@ if (formularioPedidoEl) {
     }
   });
 }
+
 
 // 7. Ubicación: enlace automático de WhatsApp y copiar dirección
 (function () {
@@ -882,6 +993,7 @@ if (formularioPedidoEl) {
 // 9. Calculadora de porciones y pisos (Catálogo y Pedidos)
 (function () {
   const MOLDES = [
+    { id: "mini", nombre: "Queque Mini", porciones: 2, precio: 4000 }, // Ajusta al precio real del Mini
     { id: "pequeno", nombre: "Queque Pequeño", porciones: 12, precio: 10500 },
     { id: "mediano", nombre: "Queque Mediano", porciones: 14, precio: 13000 },
     { id: "grande", nombre: "Queque Grande", porciones: 20, precio: 17000 },
@@ -1333,8 +1445,8 @@ document.addEventListener("DOMContentLoaded", () => {
       porciones: "25 porciones",
       precio: "20000",
       imagen: "img/catalogo/q20.webp",
-      alt: "Queque tamaño 20 cuadrado con decoración tradicional",
-      descripcion: "<strong>Tamaño 20 (Cuadrado):</strong> opción clásica en formato cuadrado para reuniones familiares. Disponible con decoración tradicional o personalizada (mínimo 48 horas de anticipación).",
+      alt: "Queque tamaño 20 redondo con decoración tradicional",
+      descripcion: "<strong>Tamaño 20 (Redondo):</strong> opción clásica en formato redondo para reuniones familiares. Disponible con decoración tradicional o personalizada (mínimo 48 horas de anticipación).",
       textoBoton: "Pedir Tamaño 20"
     },
     24: {
@@ -1459,9 +1571,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const descEl = document.getElementById("modal-descripcion");
 
   let estiloActual = "";
+  let imagenActual = "";
 
   function abrirModalPersonalizado(tarjeta) {
     const img = tarjeta.querySelector("img");
+    imagenActual = img ? (img.getAttribute("src") || "") : "";
     const h3 = tarjeta.querySelector("h3");
     const etiqueta = tarjeta.querySelector(".card-etiqueta");
 
@@ -1502,80 +1616,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   if (ordenarBtn) {
-    ordenarBtn.addEventListener("click", () => {
-      if (!estiloActual) return;
-      modal.classList.remove("activo");
-      modal.setAttribute("aria-hidden", "true");
-      seleccionarProducto(estiloActual, "Por definir", "");
-    });
-  }
-})();
-
-// Abrir modal de detalles al hacer clic en cualquier tarjeta de Personalizados
-(function () {
-  const tarjetasPers = document.querySelectorAll(".pers-esp-tarjeta[data-estilo], .pers-unico-card[data-estilo]");
-  const modal = document.getElementById("modal-detalle");
-  if (!tarjetasPers.length || !modal) return;
-
-  const cerrarBtn = document.getElementById("modal-cerrar");
-  const ordenarBtn = document.getElementById("btn-modal-ordenar");
-  const mediaEl = document.getElementById("modal-media");
-  const tituloEl = document.getElementById("modal-titulo");
-  const precioEl = document.getElementById("modal-precio");
-  const porcionesEl = document.getElementById("modal-porciones");
-  const descEl = document.getElementById("modal-descripcion");
-
-  let estiloActual = "";
-
-  function abrirModalPersonalizado(tarjeta) {
-    const img = tarjeta.querySelector("img");
-    const h3 = tarjeta.querySelector("h3");
-    const etiqueta = tarjeta.querySelector(".card-etiqueta");
-
-    const titulo = h3 ? h3.textContent.trim() : "Queque Personalizado";
-    const tecnica = etiqueta ? etiqueta.textContent.trim() : "";
-    estiloActual = tarjeta.dataset.estilo || `Queque Personalizado (${titulo})`;
-
-    const descripcion =
-      tarjeta.dataset.descripcion ||
-      `Diseño personalizado (${tecnica ? tecnica.toLowerCase() : titulo.toLowerCase()}) sobre nuestras bases tradicionales con lustre de mantequilla artesanal. Preparado bajo pedido con al menos 48 horas de anticipación. En el siguiente paso podrás elegir el tamaño, porciones y relleno.`;
-
-    if (tituloEl) tituloEl.textContent = titulo;
-    if (precioEl) precioEl.textContent = "A cotizar según tamaño";
-    if (porcionesEl) porcionesEl.textContent = "A elegir en pedidos (desde 12 porciones)";
-    if (descEl) descEl.textContent = descripcion;
-
-    if (mediaEl) {
-      if (img && img.getAttribute("src")) {
-        mediaEl.innerHTML = `<img src="${img.getAttribute("src")}" alt="${img.alt || titulo}">`;
-      } else {
-        mediaEl.innerHTML = `<span>${titulo}</span>`;
-      }
-    }
-
-    modal.classList.add("activo");
-    modal.setAttribute("aria-hidden", "false");
-    if (cerrarBtn) cerrarBtn.focus();
-  }
-
-  tarjetasPers.forEach((tarjeta) => {
-    tarjeta.addEventListener("click", () => abrirModalPersonalizado(tarjeta));
-    tarjeta.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        abrirModalPersonalizado(tarjeta);
-      }
-    });
+  ordenarBtn.addEventListener("click", () => {
+    if (!estiloActual) return;
+    modal.classList.remove("activo");
+    modal.setAttribute("aria-hidden", "true");
+    seleccionarProducto(estiloActual, "Por definir", "", imagenActual);
   });
-
-  if (ordenarBtn) {
-    ordenarBtn.addEventListener("click", () => {
-      if (!estiloActual) return;
-      modal.classList.remove("activo");
-      modal.setAttribute("aria-hidden", "true");
-      seleccionarProducto(estiloActual, "Por definir", "");
-    });
-  }
+}
 })();
 
 // Flujo progresivo de pasos en pedidos.html (01 -> 02 -> 03)
@@ -1684,13 +1731,14 @@ document.addEventListener("DOMContentLoaded", () => {
     const deco = document.querySelector('input[name="tipo_decoracion"]:checked')?.value || "Tradicional";
     ddDeco.textContent = esQueque ? deco : "No aplica";
 
-    // 2. Relleno
+    // 2. Relleno (con costo adicional en vivo)
     if (!esQueque) {
       ddRelleno.textContent = "Receta de la casa";
-    } else if (deco === "Personalizado" && selectRelleno) {
-      ddRelleno.textContent = selectRelleno.value || "Leche condensada";
     } else {
-      ddRelleno.textContent = "Leche condensada";
+      const { nombre: relNombre, costo: relCosto } = obtenerInfoRellenoWeb();
+      ddRelleno.textContent = relCosto > 0
+        ? `${relNombre} (+₡${relCosto.toLocaleString("es-CR")})`
+        : relNombre;
     }
 
     // 3. Color
@@ -1763,6 +1811,8 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 // Selector de fecha + rango horario en pedidos.html
+
+// Selector de fecha + hora en pedidos.html (formato igual al POS)
 (function () {
   const inputDia = document.getElementById("fecha-dia");
   const selectHora = document.getElementById("fecha-hora");
@@ -1783,17 +1833,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const hoy = new Date();
     hoy.setDate(hoy.getDate() + (requiere48h ? 2 : 1));
-    const minStr = hoy.toISOString().split("T")[0];
+    const pad = (n) => String(n).padStart(2, "0");
+    const minStr = `${hoy.getFullYear()}-${pad(hoy.getMonth() + 1)}-${pad(hoy.getDate())}`;
     inputDia.min = minStr;
 
     if (avisoFecha) {
-      avisoFecha.classList.toggle("oculto", !requiere48h);
+      const fechaValidaElegida = Boolean(inputDia.value && inputDia.value >= minStr);
+      avisoFecha.classList.toggle("oculto", !requiere48h || fechaValidaElegida);
     }
   }
 
   function sincronizarFechaRetiro() {
     const dia = inputDia.value;
     const hora = selectHora.value;
+    calcularFechaMinima();
 
     if (!dia) {
       inputFechaOculto.value = "";
@@ -1801,12 +1854,15 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const [anio, mes, d] = dia.split("-");
-    const fechaFormateada = `${d}/${mes}/${anio}`;
-    const textoFinal = hora ? `${fechaFormateada} · ${hora}` : fechaFormateada;
+    // Formato ISO para Google Sheets y Calendario (igual al POS)
+    inputFechaOculto.value = hora ? `${dia}T${hora}` : dia;
 
-    inputFechaOculto.value = textoFinal;
-    if (ddFecha) ddFecha.textContent = textoFinal;
+    // Formato legible para el Resumen Vivo
+    const [anio, mes, d] = dia.split("-");
+    const horaTexto = selectHora.options[selectHora.selectedIndex]?.text || "";
+    if (ddFecha) {
+      ddFecha.textContent = hora ? `${d}/${mes}/${anio} · ${horaTexto}` : `${d}/${mes}/${anio}`;
+    }
   }
 
   inputDia.addEventListener("change", sincronizarFechaRetiro);

@@ -114,10 +114,14 @@
               <div class="calc-atajos" role="group" aria-label="Tamaños disponibles">
                 <span class="calc-atajos-label">Elige la cantidad de porciones:</span>
                 <div class="calc-atajos-botones">
-                  <button type="button" class="calc-atajo-btn" data-porciones="25">25 porc.</button>
-                  <button type="button" class="calc-atajo-btn" data-porciones="30">30 porc.</button>
-                  <button type="button" class="calc-atajo-btn" data-porciones="35">35 porc.</button>
-                  <button type="button" class="calc-atajo-btn" data-porciones="40">40 porc.</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="2" data-pisos="false">Mini (2 porc.)</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="12" data-pisos="false">Pequeño (12 porc.)</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="14" data-pisos="false">Mediano (14 porc.)</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="20" data-pisos="false">Grande (20 porc.)</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="25" data-pisos="false">25 porc.</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="30" data-pisos="false">30 porc.</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="35" data-pisos="false">35 porc.</button>
+                  <button type="button" class="calc-atajo-btn" data-porciones="40" data-pisos="false">40 porc.</button>
                   <button type="button" class="calc-atajo-btn" data-porciones="50" data-pisos="true">Varios pisos (50+)</button>
                 </div>
               </div>
@@ -176,10 +180,12 @@
               <label for="relleno">Relleno artesanal</label>
               <select id="relleno" name="relleno">
                 <option value="Leche condensada" selected>Leche condensada (Predeterminado)</option>
-                <option value="Jalea de fresa artesanal">Jalea de fresa artesanal</option>
-                <option value="Jalea de piña artesanal">Jalea de piña artesanal</option>
+                <option value="Leche Condensada Adicional">Leche Condensada Adicional</option>
+                <option value="Jalea de fresa">Jalea de fresa</option>
+                <option value="Jalea de piña">Jalea de piña</option>
                 <option value="Leche condensada con coco">Leche condensada con coco</option>
                 <option value="Leche condensada con higos">Leche condensada con higos</option>
+                <option value="Sin relleno">Sin relleno</option>
               </select>
             </div>
 
@@ -256,10 +262,18 @@
               <div class="campo-grupo">
                 <label for="fecha-hora">Horario aproximado</label>
                 <select id="fecha-hora" required>
-                  <option value="" disabled selected>Elige un horario</option>
-                  <option value="Mañana (9:00 a.m. - 12:00 m.d.)">Mañana (9:00 a.m. - 12:00 m.d.)</option>
-                  <option value="Mediodía (12:00 m.d. - 3:00 p.m.)">Mediodía (12:00 m.d. - 3:00 p.m.)</option>
-                  <option value="Tarde (3:00 p.m. - 6:00 p.m.)">Tarde (3:00 p.m. - 6:00 p.m.)</option>
+                  <option value="" disabled selected>Elige una hora</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="12:00">12:00 MD</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                  <option value="17:00">5:00 PM</option>
+                  <option value="18:00">6:00 PM</option>
+                  <option value="19:00">7:00 PM</option>
                 </select>
               </div>
             </div>

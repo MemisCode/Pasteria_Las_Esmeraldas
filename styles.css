@@ -1615,18 +1615,6 @@ h1, h2, h3, .precio {
   border-bottom-color: var(--dorado-trigo);
 }
 
-.filtro-conteo {
-  font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  font-style: normal;
-  color: var(--dorado-trigo);
-  letter-spacing: 0;
-}
-
-.filtro-btn.activo .filtro-conteo {
-  color: var(--esmeralda);
-}
 
 /* media section catalogo navegacion */
 
@@ -1711,10 +1699,6 @@ h1, h2, h3, .precio {
 .catalogo-card:hover {
   border-color: var(--dorado-trigo);
   box-shadow: 0 12px 26px rgba(27, 77, 62, 0.11);
-}
-
-.catalogo-card.oculta {
-  display: none;
 }
 
 .catalogo-card-header {
@@ -1976,6 +1960,12 @@ h1, h2, h3, .precio {
   width: auto;
   height: auto;
   object-fit: contain;
+  display: block;
+}
+
+.trad-cuadro svg {
+  width: 68%;
+  height: 68%;
   display: block;
 }
 
@@ -2257,6 +2247,7 @@ h1, h2, h3, .precio {
 .grande-opcion[data-tamano="20"] .grande-cuadro {
   width: 74px;
   height: 74px;
+  border-radius: 50%;
 }
 
 .grande-opcion[data-tamano="24"] .grande-cuadro {
@@ -5006,4 +4997,168 @@ main:has(.franja-lateral-pers) .titulo-seccion {
   font-family: 'Raleway', sans-serif;
   font-weight: 400;
   letter-spacing: 0.06em;
+}
+
+/* =========================================================
+   FRANJA DE RESEÑAS DE GOOGLE (INDEX)
+   ========================================================= */
+.franja-resenas {
+  width: 100%;
+  background-color: var(--bg-secundario);
+  border-top: 1px solid var(--borde-fino);
+  border-bottom: 1px solid var(--borde-fino);
+  padding: 3.5rem 2rem;
+}
+
+.franja-resenas-contenedor {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.resenas-encabezado {
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.resenas-titulo {
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 300;
+  margin-bottom: 0.9rem;
+}
+
+.resenas-resumen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  padding: 0.45rem 1.15rem;
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-fino);
+  border-radius: 999px;
+}
+
+.resenas-nota {
+  font-family: "Raleway", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--esmeralda);
+}
+
+.resenas-estrellas,
+.resena-estrellas {
+  color: var(--dorado-trigo);
+  letter-spacing: 2px;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.resenas-conteo {
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.resenas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.resena-card {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--borde-fino);
+  border-radius: 10px;
+  padding: 1.65rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.resena-card:hover {
+  border-color: var(--dorado-trigo);
+  box-shadow: 0 8px 22px rgba(27, 77, 62, 0.08);
+}
+
+.resena-texto {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--texto-oscuro);
+  margin: 0;
+}
+
+.resena-autor {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--borde-fino);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.resena-autor strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--esmeralda);
+}
+
+.resena-autor span {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+}
+
+.resenas-acciones {
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .franja-resenas {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .resenas-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+/* Cuadrícula simétrica para los atajos de porciones en pedidos.html */
+.calc-atajos-botones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.calc-atajo-btn {
+  width: 100%;
+  padding: 0.6rem 0.5rem;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En celular: 2 columnas y el último botón ocupa el ancho completo */
+@media (max-width: 540px) {
+  .calc-atajos-botones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .calc-atajo-btn:last-child {
+    grid-column: 1 / -1;
+  }
+}
+/* En celular: botones de Favoritos arriba y descripción abajo */
+@media (max-width: 860px) {
+  .favoritos-mosaico,
+  .favoritos-grid,
+  .favoritos-galeria,
+  div:has(> .favorito-tile) {
+    order: -1;
+  }
 }
