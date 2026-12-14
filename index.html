@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pastelería Las Esmeraldas | Queques Especiales</title>
+  <!-- Título y Descripción para Google (SEO Local) -->
+  <title>Pastelería Las Esmeraldas | Queques Personalizados en Desamparados</title>
+  <meta name="description" content="Queques personalizados en Desamparados, San José. Especialistas en técnica Lambeth, diseño a mano alzada, Torta Fría, Tres Leches y Queque de Chocolate. Cotiza por WhatsApp.">
+  <link rel="canonical" href="https://pastelerialasesmeraldas.com/">
+
+  <!-- Open Graph (Vista previa en WhatsApp, Facebook e Instagram) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pastelerialasesmeraldas.com/">
+  <meta property="og:title" content="Pastelería Las Esmeraldas | Queques Especiales">
+  <meta property="og:description" content="Queques personalizados, técnica Lambeth, Torta Fría y Tres Leches hechos a pedido en Desamparados.">
+  <meta property="og:image" content="https://pastelerialasesmeraldas.com/img/resources/og_image.jpg">
+  <meta property="og:locale" content="es_CR">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;400;500&display=swap" rel="stylesheet">
@@ -15,6 +26,63 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+  </script>
+
+  
+  <!-- Datos Estructurados (SEO Local - Bakery) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Pastelería Las Esmeraldas",
+    "url": "https://pastelerialasesmeraldas.com/",
+    "image": "https://pastelerialasesmeraldas.com/img/resources/og_image.jpg",
+    "telephone": "+50684267372",
+    "priceRange": "₡₡",
+    "foundingDate": "1980",
+    "servesCuisine": "Repostería artesanal, Queques personalizados",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Gravilias, Villa Nueva",
+      "addressLocality": "Desamparados",
+      "addressRegion": "San José",
+      "addressCountry": "CR"
+    },
+    "areaServed": {
+      "@type": "City",
+      "name": "Desamparados"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Sunday",
+        "opens": "09:00",
+        "closes": "12:00"
+      }
+    ],
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61574110778285",
+      "https://www.instagram.com/pasteleria_las_esmeraldas/"
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.4",
+      "reviewCount": "32"
+    }
+  }
   </script>
 </head>
 <body>
@@ -145,7 +213,7 @@
           data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
           data-descripcion="Ideal para un detalle especial o una celebración íntima, horneado con nuestra receta clásica artesanal."
         >
-          <img src="img/catalogo/qmin.webp" alt="Queque Mini con decoración tradicional">
+          <img src="img/catalogo/qmin.webp" alt="Queque Mini artesanal con decoración tradicional en Desamparados" loading="lazy">
           <span class="favorito-tile-label">Queque Mini</span>
         </button>
 
@@ -163,7 +231,7 @@
           data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
           data-descripcion="Uno de los favoritos de la casa para reuniones familiares. Masa clásica horneada con harina, huevos, leche y mantequilla reales."
         >
-          <img src="img/catalogo/qpeq.webp" alt="Queque Pequeño con decoración tradicional">
+          <img src="img/catalogo/qpeq.webp" alt="Queque Pequeño artesanal con decoración tradicional" loading="lazy">
           <span class="favorito-tile-label">Queque Pequeño</span>
         </button>
 
@@ -181,7 +249,7 @@
           data-tiempo="Disponible o para el día siguiente (colores predeterminados)"
           data-descripcion="Equilibrio perfecto entre tamaño y sabor artesanal para celebraciones en casa, con receta tradicional sin preservantes."
         >
-          <img src="img/catalogo/qmed.webp" alt="Queque Mediano con decoración tradicional">
+          <img src="img/catalogo/qmed.webp" alt="Queque Mediano artesanal con decoración tradicional" loading="lazy">
           <span class="favorito-tile-label">Queque Mediano</span>
         </button>
 
@@ -199,7 +267,7 @@
           data-tiempo="Encargar con anticipación (colores predeterminados)"
           data-descripcion="Pensado para fiestas y reuniones grandes, manteniendo el sabor casero y la suavidad de nuestra receta tradicional."
         >
-          <img src="img/catalogo/qgrd.webp" alt="Queque Grande con decoración tradicional">
+          <img src="img/catalogo/qgrd.webp" alt="Queque Grande artesanal para fiestas en Pastelería Las Esmeraldas" loading="lazy">
           <span class="favorito-tile-label">Queque Grande</span>
         </button>
 
@@ -215,9 +283,10 @@
     <!-- Columna Izquierda: Imagen ocupando todo el alto de la franja -->
     <div class="franja-personalizados-media">
       <img
-        src="img/personalizados/personalizados.webp"
-        alt="Queque personalizado artesanal decorado a mano en Pastelería Las Esmeraldas"
-      >
+  src="img/personalizados/personalizados.webp"
+  alt="Queque personalizado artesanal decorado a mano en Pastelería Las Esmeraldas, Desamparados"
+  loading="lazy"
+>
     </div>
 
     <!-- Columna Derecha: Texto e invitación al catálogo -->
@@ -381,7 +450,7 @@
         <div class="footer-social-links">
           <!-- Facebook -->
           <a
-            href="https://www.facebook.com/"
+            href="https://www.facebook.com/profile.php?id=61574110778285"
             target="_blank"
             rel="noopener noreferrer"
             class="social-btn"
@@ -395,7 +464,7 @@
 
           <!-- Instagram -->
           <a
-            href="https://www.instagram.com/"
+            href="https://www.instagram.com/pasteleria_las_esmeraldas/"
             target="_blank"
             rel="noopener noreferrer"
             class="social-btn"
@@ -421,7 +490,7 @@
             </svg>
           </a>
 
-          <!-- TikTok -->
+          <!-- TikTok 
           <a
             href="https://www.tiktok.com/"
             target="_blank"
@@ -429,7 +498,7 @@
             class="social-btn"
             aria-label="TikTok de Pastelería Las Esmeraldas"
             title="TikTok"
-          >
+          >-->
             <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
